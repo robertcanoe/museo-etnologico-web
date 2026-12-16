@@ -1,19 +1,26 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Playfair_Display, Source_Sans_3 as Source_Sans_Pro } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
+// Tipografías autoalojadas (subconjunto latino de Google Fonts, licencia OFL; ver app/fonts/README.md).
+// Se sirven desde el propio dominio y el build no depende de la red.
+const playfair = localFont({
+  src: "./fonts/playfair-display-latin-variable.woff2",
+  weight: "400 900",
+  style: "normal",
   display: "swap",
   variable: "--font-playfair",
+  adjustFontFallback: "Times New Roman",
 })
 
-const sourceSans = Source_Sans_Pro({
-  subsets: ["latin"],
-  weight: ["400", "600"],
+const sourceSans = localFont({
+  src: "./fonts/source-sans-3-latin-variable.woff2",
+  weight: "200 900",
+  style: "normal",
   display: "swap",
   variable: "--font-source-sans",
+  adjustFontFallback: "Arial",
 })
 
 export const metadata: Metadata = {
