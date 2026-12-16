@@ -3,7 +3,8 @@
 - **Sitio:** https://museoetnologico.es. Es el dominio principal; `www.museoetnologico.es` y `http://` redirigen a él con 308.
 - **Repositorio:** `robertcanoe/museo-etnologico-web` (público).
 - **Código auditado:** `main` en `8c69d20` («Bump the next-react group with 3 updates (#2)»), 16-12-2026.
-- **Este documento:** rama local `audit/00-plan`. Las ramas `audit/01` a `audit/11` se crean al ejecutar el plan (§7).
+- **Estado:** ejecutado y fusionado en `main` con el PR #3 (*merge commit* `1811507`, 16-12-2026). Resultados y comprobación en producción en §13.
+- **Este documento:** se escribió en la rama local `audit/00-plan`. Las ramas `audit/01` a `audit/11` se crearon al ejecutar el plan (§7) y quedaron solo en local; sus 12 commits están en `main`.
 - **Método:**
   - Lectura completa del código y de la configuración.
   - Comprobaciones reales: build, tipos, lint, `pnpm audit`, servidor local con navegador sin interfaz, axe, Lighthouse, capturas y texto visible.
@@ -2665,7 +2666,7 @@ console.log(`${out}: ${meta.width}x${height} desde y=${top} (captura de ${meta.w
 
 ## 13. Resultados de la ejecución
 
-*Ejecutado el 16-12-2026 en local, sobre `8c69d20`. Las cifras salen de `verificar.sh … final --lighthouse`, `pnpm audit`, `pnpm lint` y `pnpm typecheck`. No se ha hecho push ni se ha abierto ningún PR. Sin copiar el teléfono (§0, regla 4).*
+*Ejecutado el 16-12-2026 en local, sobre `8c69d20`. Las cifras de §13.1 a §13.3 salen de `verificar.sh … final --lighthouse`, `pnpm audit`, `pnpm lint` y `pnpm typecheck`, medidos antes de subir nada. El trabajo se entregó como un único PR (#3, rama `claude/sharp-galileo-chy3mm`), fusionado en `main` el 16-12-2026 con un *merge commit* (`1811507`); lo comprobado en producción está en [§13.7](#137-fusión-y-verificación-en-producción). Sin copiar el teléfono (§0, regla 4).*
 
 ### 13.1 Ramas y commits
 
@@ -2682,9 +2683,9 @@ console.log(`${out}: ${meta.width}x${height} desde y=${top} (captura de ${meta.w
 | 08 | `audit/08-seo` | `e2a4956` | 8 | Metadatos, `og-image.jpg`, `robots.txt`, sitemap, JSON-LD, `favicon.ico` en la raíz y 404 en español |
 | 09 | `audit/09-cabeceras` | `705b927` | 1 | 5 cabeceras de seguridad y sin `X-Powered-By` |
 | 10 | `audit/10-docs` | `84c1968` | 2 | README nuevo y nombre del paquete |
-| 11 | `audit/11-estado-final` | este commit | 1 | Esta sección |
+| 11 | `audit/11-estado-final` | `f6bb068` | 1 | Esta sección |
 
-Las ramas están apiladas (cada una sale de la anterior) y `git log --oneline 8c69d20..HEAD` da 12 commits: el plan, PR-01 a PR-10 y este.
+Las ramas están apiladas (cada una sale de la anterior) y `git log --oneline 8c69d20..f6bb068` da 12 commits: el plan, PR-01 a PR-10 y el PR-11. Se entregaron juntas en el PR #3 (81 archivos, +6461 −8011 líneas, según GitHub); las ramas `audit/NN` quedaron solo en local, pero sus commits están en `main`.
 
 ### 13.2 Cifras finales
 
@@ -2729,8 +2730,8 @@ Las ramas están apiladas (cada una sale de la anterior) y `git log --oneline 8c
 
 ### 13.4 Lo que no se pudo comprobar
 
-- **El mapa de Google.** `www.google.com` está bloqueado en este entorno: el proxy rechaza esas conexiones (12 por cada pasada normal de `verificar.sh`) y las capturas lo muestran en blanco, también en el código original. La CSP de PR-09 solo limita `frame-ancestors`, `object-src`, `base-uri` y `form-action`, así que no restringe lo que la página incrusta, pero hay que comprobar el mapa en producción.
-- **Producción.** No se ha subido ni desplegado nada (lo decide el propietario). Tras el despliegue hay que repetir en `https://museoetnologico.es` las rutas, cabeceras y metas de PR-08 y PR-09.
+- **El mapa de Google.** `www.google.com` está bloqueado en este entorno: el proxy rechaza esas conexiones (12 por cada pasada normal de `verificar.sh`) y las capturas lo muestran en blanco, también en el código original. La CSP de PR-09 solo limita `frame-ancestors`, `object-src`, `base-uri` y `form-action`, así que no restringe lo que la página incrusta. Tampoco se pudo ver el mapa en producción desde este entorno (§13.7): debe comprobarlo el propietario en el navegador.
+- **Vista previa de Vercel.** La *preview* de la rama no se pudo abrir desde el entorno donde se trabajó (sus dominios están bloqueados). El check de Vercel de la rama estaba en verde; las rutas, cabeceras y metas de PR-08 y PR-09 se comprobaron en producción justo después de fusionar (§13.7).
 - **Otros navegadores y dispositivos.** Solo se probó Chromium (Playwright), a 375, 768 y 1280 px. No Safari, Firefox ni móviles reales.
 - **Lectores de pantalla** (NVDA, VoiceOver, TalkBack). Solo axe y la estructura accesible (roles, nombres y foco).
 - **Vista previa al compartir** (Facebook, WhatsApp, X) y prueba de resultados enriquecidos de Google. Solo se validó que el JSON-LD es JSON correcto y que sus datos coinciden con la página.
@@ -2739,11 +2740,39 @@ Las ramas están apiladas (cada una sale de la anterior) y `git log --oneline 8c
 
 ### 13.5 Pendiente del propietario
 
-- **Subir el trabajo.** Las ramas `audit/00-plan` a `audit/11-estado-final` y `claude/sharp-galileo-chy3mm` (que apunta a `audit/11-estado-final`) están solo en local. Falta la autorización para subir `claude/sharp-galileo-chy3mm` y abrir el PR; no se ha hecho ninguna de las dos cosas.
+- **Publicación.** Hecha: el propietario autorizó subir la rama `claude/sharp-galileo-chy3mm`, abrir el PR #3 y fusionarlo en `main` (16-12-2026). Las ramas `audit/NN` quedaron solo en local.
+- **Limpieza de ramas.** Cuando se fusione la actualización de este documento, se puede borrar la rama `claude/sharp-galileo-chy3mm` (la usó el PR #3 y la usa esa actualización) desde la página del PR, junto a las dos ramas de Dependabot de §11.2 (P3). El entorno donde se hizo el trabajo no puede borrar ramas remotas: la API y `git push --delete` devuelven 403.
 - **Servicios externos (§11.2).** Siguen abiertas todas las acciones:
   - P1: activar la renovación automática del dominio.
   - P2: comprobar «Valid Configuration» de `museoetnologico.es` y `www` en Vercel.
   - P3: abrir el log del despliegue fallido de `84e5f58`, decidir sobre el alias `museo-etnologico-web.vercel.app`, activar las alertas de Dependabot y borrar las dos ramas remotas ya fusionadas.
-  - Después de fusionar: comprobar en producción el mapa, la galería, el menú móvil, `robots.txt`, `sitemap.xml`, la 404 y las cabeceras.
+  - Después de fusionar: la galería, el menú móvil, `robots.txt`, `sitemap.xml`, la 404 y las cabeceras ya se comprobaron en producción (§13.7). Falta el mapa de Google, que debe mirar el propietario en el navegador.
+  - Hoy las alertas de Dependabot siguen desactivadas en el repositorio: la API responde 403 («Dependabot alerts are disabled for this repository»).
 - **Contenido (§11.3).** Confirmar «CC-431» (¿A-431?), horarios, precio e instalaciones adaptadas, reseñas y nota 4.8, la URL de la página de Facebook, el parámetro `pb` del mapa, el pie de la foto 2, las mayúsculas de los títulos y el texto de «Nuestra Historia».
 - **Mejoras futuras (§11.4).** Imágenes adaptables (unos 430 KiB menos en el móvil), Next 16 (quita los 4 avisos de `pnpm audit`) y un `LICENSE`.
+
+### 13.6 Cómo se fusionó
+
+Se abrió un único PR (#3) desde `claude/sharp-galileo-chy3mm` y se fusionó con *merge commit*, que conserva los 12 commits (uno por cambio lógico) y permite deshacerlo todo con `git revert -m 1 1811507`. Con *squash* se habría perdido el historial por cambio.
+
+### 13.7 Fusión y verificación en producción
+
+El PR #3 (`claude/sharp-galileo-chy3mm` → `main`, 12 commits) se fusionó el 16-12-2026 con el *merge commit* `1811507`. Antes de fusionar, el check de Vercel de la rama estaba en verde y GitHub marcaba el PR como limpio (`clean`). La *preview* de la rama no se pudo abrir desde la sesión (§13.4); la comprobación se hizo en producción justo después del despliegue, que unos 40 s después de fusionar ya servía la versión nueva:
+
+| Comprobación en `museoetnologico.es` | Resultado |
+|---|---|
+| Despliegue de Vercel del commit de fusión | correcto («Deployment has completed», entorno Production) |
+| Rutas | `/`, `/robots.txt`, `/sitemap.xml`, `/og-image.jpg`, `/favicon.ico` y `/favicon/site.webmanifest`: 200, con el tipo de contenido correcto |
+| `/no-existe` | 404 en español con `noindex` |
+| Cabeceras de `/` | Las 5 de PR-09: `x-content-type-options: nosniff`, `referrer-policy: strict-origin-when-cross-origin`, `x-frame-options: DENY`, `permissions-policy: camera=(), microphone=(), geolocation=()` y `content-security-policy: frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`. Además la `strict-transport-security` de Vercel y `cache-control: public, max-age=0, must-revalidate`; sin `X-Powered-By` |
+| Redirecciones | `http://museoetnologico.es` y `https://www.museoetnologico.es` → 308 a `https://museoetnologico.es/`; `http://www.museoetnologico.es` → 308 a `https://www.museoetnologico.es/` y de ahí al dominio principal |
+| Metadatos | Canónica y `og:url` en `https://museoetnologico.es`, `og:image` (`/og-image.jpg`), `og:locale` `es_ES`, `og:type` y `twitter:card`; sin `generator`; `robots.txt` y sitemap con esa URL |
+| Contenido | JSON-LD `Museum` con teléfono y 3 bloques de horario; 2 enlaces `tel:`; «Almodóvar del Río, Córdoba»; pie «© 2026»; un solo `h1` |
+| Tipografías | 2 `woff2` servidas como `font/woff2` con `cache-control: public,max-age=31536000,immutable`; `h1` y `h2` en Playfair Display y los párrafos en Source Sans 3 (familias calculadas y cargadas en el navegador) |
+| Navegador (Chromium, `museo-audit.mjs`) | axe: 0 violaciones en escritorio, tableta, móvil, sin JavaScript y con movimiento reducido; 0 errores de consola y 0 peticiones fallidas; 0 desbordamiento horizontal; fotos al abrir: 8 (escritorio), 8 (tableta) y 5 (móvil); galería con teclado (Enter la abre, Escape y el clic fuera la cierran, el foco vuelve a la miniatura); menú móvil «Abrir menú» (`false`) → «Cerrar menú» (`true`) |
+| Lighthouse (una sola pasada contra producción) | Móvil 90 / 100 / 100 / 100, LCP 2,9 s, 850 KiB; escritorio 100 / 100 / 100 / 100, LCP 0,6 s, 1176 KiB. No es comparable con las cifras locales de §13.2, y se midió sin el mapa de Google, que desde este entorno no carga |
+| Alertas de Dependabot | No se pudieron contar: están desactivadas en el repositorio (la API responde 403). Sigue pendiente §11.2 (P3) |
+
+Sigue sin comprobarse lo indicado en §13.4: el mapa de Google, Firefox, Safari, móviles reales, las vistas previas al compartir, los lectores de pantalla y los registros del despliegue fallido de `84e5f58`.
+
+Dos avisos de la comprobación no son del sitio. La advertencia `postMessage` de la consola sale porque axe intenta hablar con el iframe del mapa, que aquí está bloqueado. Y la entrada `csp …/webpack-….js` del escenario sin JavaScript es la forma en que Chrome etiqueta un script que no se ejecuta con JavaScript desactivado (también sale con el código original). El script de verificación de §12 ya los filtra.
