@@ -29,6 +29,8 @@ export function About() {
             <img
               src="/foto-interior.webp"
               alt="Interior del museo"
+              loading="lazy"
+              decoding="async"
               className="w-full h-80 object-cover rounded-lg shadow-lg"
             />
           </div>

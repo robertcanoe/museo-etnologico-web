@@ -9,6 +9,7 @@ export function Hero() {
         <img
           src="/foto-entrada-header.webp"
           alt="Museo Etnológico de Almodóvar del Río"
+          fetchPriority="high"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-black/40"></div>
