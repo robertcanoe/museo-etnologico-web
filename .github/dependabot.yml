@@ -1,0 +1,24 @@
+version: 2
+updates:
+  # pnpm se configura con el valor "npm"
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Solo Next.js y React, que son los que traen los parches de seguridad del servidor.
+    # Si algún día activas las actualizaciones de seguridad de Dependabot, quita este bloque "allow".
+    allow:
+      - dependency-name: "next"
+      - dependency-name: "react"
+      - dependency-name: "react-dom"
+    # Sin saltos de versión mayor (pasar a Next 16 requiere revisar el código)
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    # Todo en un único PR
+    groups:
+      next-react:
+        patterns:
+          - "next"
+          - "react"
+          - "react-dom"
