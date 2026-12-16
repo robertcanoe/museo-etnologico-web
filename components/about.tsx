@@ -25,7 +25,7 @@ export function About() {
               por utensilios domésticos y objetos ceremoniales que narran la historia de nuestro pueblo.
             </p>
           </div>
-          <div className="hover-lift">
+          <div>
             <img
               src="/foto-interior.webp"
               alt="Interior del museo"
@@ -35,7 +35,7 @@ export function About() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
-          <Card className="hover-lift">
+          <Card>
             <CardContent className="p-6 text-center">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <MapPin className="h-8 w-8 text-primary" />
@@ -53,7 +53,7 @@ export function About() {
             </CardContent>
           </Card>
 
-          <Card className="hover-lift">
+          <Card>
             <CardContent className="p-6 text-center">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="h-8 w-8 text-primary" />
@@ -66,7 +66,7 @@ export function About() {
             </CardContent>
           </Card>
 
-          <Card className="hover-lift">
+          <Card>
             <CardContent className="p-6 text-center">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="h-8 w-8 text-primary" />

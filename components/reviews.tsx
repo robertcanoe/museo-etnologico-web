@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/componen
 import { Badge } from "@/components/ui/badge"
 import { Star, Quote, Users } from "lucide-react"
 
-// Datos de ejemplo de reseñas de Google
+// Reseñas publicadas en Google Maps (copiadas a mano; revisar de vez en cuando)
 const googleReviews = [
   {
     id: 1,
@@ -74,7 +74,7 @@ export function Reviews() {
           </h3>
           <div className="grid md:grid-cols-2 gap-8">
             {googleReviews.map((review) => (
-              <Card key={review.id} className="hover-lift overflow-hidden">
+              <Card key={review.id} className="overflow-hidden">
                 <CardHeader>
                   <div className="flex justify-between items-start mb-2">
                     <div className="flex items-center">

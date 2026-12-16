@@ -66,7 +66,7 @@ export function Gallery() {
 					{galleryImages.map((image) => (
 						<Card
 							key={image.id}
-							className="overflow-hidden hover-lift cursor-pointer group"
+							className="overflow-hidden cursor-pointer group"
 							onClick={() => setSelectedImage(image)}
 						>
 							<div className="relative">

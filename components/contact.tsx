@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { MapPin, Phone, Mail, Clock } from "lucide-react"
+import { MapPin, Phone, Clock } from "lucide-react"
 
 export function Contact() {
   return (
@@ -15,7 +15,7 @@ export function Contact() {
         <div className="grid lg:grid-cols-2 gap-12">
           {/* Contact Information */}
           <div className="space-y-6">
-            <Card className="hover-lift">
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center font-serif text-xl text-primary">
                   <MapPin className="mr-3 h-6 w-6" />
@@ -32,7 +32,7 @@ export function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="hover-lift">
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center font-serif text-xl text-primary">
                   <Clock className="mr-3 h-6 w-6" />
@@ -53,7 +53,7 @@ export function Contact() {
               </CardContent>
             </Card>
 
-            <Card className="hover-lift">
+            <Card>
               <CardHeader>
                 <CardTitle className="flex items-center font-serif text-xl text-primary">
                   <Phone className="mr-3 h-6 w-6" />
@@ -70,7 +70,7 @@ export function Contact() {
           </div>
 
           {/* Google Maps Embed */}
-          <div className="hover-lift">
+          <div>
             <Card className="h-full">
               <CardContent className="p-0 h-full min-h-[400px]">
                 <iframe 
@@ -91,7 +91,7 @@ export function Contact() {
 
         {/* Additional Information */}
         <div className="mt-12 text-center">
-          <Card className="hover-lift">
+          <Card>
             <CardContent className="p-8">
               <h3 className="font-serif text-2xl font-bold text-primary mb-4">Información para Visitantes</h3>
               <div className="grid md:grid-cols-3 gap-6 text-muted-foreground">

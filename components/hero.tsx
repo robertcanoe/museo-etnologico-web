@@ -25,20 +25,14 @@ export function Hero() {
 
       {/* Content */}
       <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-        <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-6 animate-fade-in-up">
+        <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
           Descubre la Historia Viva de Almodóvar del Río
         </h1>
-        <p
-          className="text-lg md:text-xl mb-8 max-w-2xl mx-auto opacity-90 animate-fade-in-up"
-          style={{ animationDelay: "0.2s" }}
-        >
+        <p className="text-lg md:text-xl mb-8 max-w-2xl mx-auto opacity-90">
           Explora nuestras colecciones etnológicas y sumérgete en la cultura local que ha definido nuestra región
           durante siglos.
         </p>
-        <div
-          className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up"
-          style={{ animationDelay: "0.4s" }}
-        >
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button
             size="lg"
             className="bg-primary hover:bg-primary/90 text-primary-foreground"
