@@ -2665,55 +2665,85 @@ console.log(`${out}: ${meta.width}x${height} desde y=${top} (captura de ${meta.w
 
 ## 13. Resultados de la ejecución
 
-*Pendiente: se rellena en PR-11 con la salida real de `verificar.sh … final --lighthouse`, `pnpm audit`, `pnpm lint` y `pnpm typecheck`. Sin copiar el teléfono (§0, regla 4).*
+*Ejecutado el 16-12-2026 en local, sobre `8c69d20`. Las cifras salen de `verificar.sh … final --lighthouse`, `pnpm audit`, `pnpm lint` y `pnpm typecheck`. No se ha hecho push ni se ha abierto ningún PR. Sin copiar el teléfono (§0, regla 4).*
 
 ### 13.1 Ramas y commits
 
 | PR | Rama | Commit | Archivos | Notas |
 |---|---|---|---|---|
-| 00 | `audit/00-plan` | | 1 | Este plan |
-| 01 | `audit/01-tipografias` | | | |
-| 02 | `audit/02-dependencias` | | | |
-| 03 | `audit/03-calidad` | | | |
-| 04 | `audit/04-estructura-navegacion` | | | |
-| 05 | `audit/05-galeria` | | | |
-| 06 | `audit/06-imagenes` | | | |
-| 07 | `audit/07-contenido-visible` | | | |
-| 08 | `audit/08-seo` | | | |
-| 09 | `audit/09-cabeceras` | | | |
-| 10 | `audit/10-docs` | | | |
-| 11 | `audit/11-estado-final` | | 1 | Esta sección |
+| 00 | `audit/00-plan` | `6d8a1c3` | 1 | Este plan |
+| 01 | `audit/01-tipografias` | `252d567` | 7 | Fuentes autoalojadas con `next/font/local` (2 `woff2`, licencias OFL y README): el build ya no depende de Google Fonts y las fuentes se aplican |
+| 02 | `audit/02-dependencias` | `f407c1e` | 54 | 41 paquetes y 52 archivos sin uso fuera (46 componentes de `ui`, tema, hooks, estilos y manifiestos duplicados); Tailwind y PostCSS al día |
+| 03 | `audit/03-calidad` | `3a79040` | 11 | El build vuelve a comprobar tipos y lint; ESLint 9 con `eslint.config.mjs`; scripts `lint` y `typecheck`; clases y comentarios sin uso |
+| 04 | `audit/04-estructura-navegacion` | `86747ee` | 4 | Enlaces reales, un solo `h1`, menú móvil con nombre y `aria-expanded`, movimiento reducido |
+| 05 | `audit/05-galeria` | `eba204e` | 2 | Un diálogo (Radix) por foto, con teclado, foco y Escape; tarjetas sin bandas blancas |
+| 06 | `audit/06-imagenes` | `6a3c824` | 2 | Solo se precarga la foto de portada (`fetchPriority="high"`); la del interior, en diferido |
+| 07 | `audit/07-contenido-visible` | `e15eac0` | 5 | Contraste del distintivo, estrellas accesibles, dirección sin duplicar, teléfono pulsable (`lib/site.ts`) y año automático |
+| 08 | `audit/08-seo` | `e2a4956` | 8 | Metadatos, `og-image.jpg`, `robots.txt`, sitemap, JSON-LD, `favicon.ico` en la raíz y 404 en español |
+| 09 | `audit/09-cabeceras` | `705b927` | 1 | 5 cabeceras de seguridad y sin `X-Powered-By` |
+| 10 | `audit/10-docs` | `84c1968` | 2 | README nuevo y nombre del paquete |
+| 11 | `audit/11-estado-final` | este commit | 1 | Esta sección |
+
+Las ramas están apiladas (cada una sale de la anterior) y `git log --oneline 8c69d20..HEAD` da 12 commits: el plan, PR-01 a PR-10 y este.
 
 ### 13.2 Cifras finales
 
 | Medida | Antes (`8c69d20`) | Esperado | Obtenido |
 |---|---|---|---|
-| Build | Ignora tipos y lint | «Linting and checking validity of types» | |
-| `pnpm lint` / `pnpm typecheck` | Asistente interactivo, exit 1 / 0 errores | 0 / 0 | |
-| `pnpm audit` (todas / producción) | 44 / 17 | 4 / 4 (M40) | |
-| First Load JS de `/` | 114 kB | ≈123 kB | |
-| axe: escritorio / tableta / móvil / movimiento reducido | 1 / 1 / 2 / 1 | 0 / 0 / 0 / 0 | |
-| `h1` | 2 | 1 | |
-| Fotos al abrir en el móvil (`img`) | 8 | 4–5 | |
-| `anim` con movimiento reducido | 2 | 0 | |
-| Galería con teclado (Enter, Escape, foco de vuelta, clic fuera) | No | Sí | |
-| Menú móvil con nombre y `aria-expanded` | No | Sí | |
-| Lighthouse móvil (rend. / acces. / b. prácticas / SEO, LCP) | 82 / 90 / 100 / 100, 4,9 s | ≥ 83 / 100 / 100 / 100, ≈4,2 s | |
-| Lighthouse escritorio | 99 / 96 / 100 / 100 | 99 / 100 / 100 / 100 | |
-| `/robots.txt`, `/sitemap.xml`, `/og-image.jpg`, `/favicon.ico` | 404 | 200 | |
-| `/no-existe` | 404 en inglés | 404 en español con `noindex` | |
-| Cabeceras de seguridad | Ninguna propia | 5, sin `X-Powered-By` | |
-| Texto visible | — | Solo los cambios de PR-07 | |
-| Espacios pegados | 0 | 0 | |
+| Build | Ignora tipos y lint | «Linting and checking validity of types» | «Linting and checking validity of types», sin «Skipping» |
+| `pnpm lint` / `pnpm typecheck` | Asistente interactivo, exit 1 / 0 errores | 0 / 0 | 0 problemas (exit 0) / 0 errores (exit 0) |
+| `pnpm audit` (todas / producción) | 44 / 17 | 4 / 4 (M40) | 4 / 4 (2 altas y 2 moderadas): los mismos avisos de M40 (GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849, GHSA-qx2v-qp2m-jg93, GHSA-fxqj-rqcc-2cmp), todos en `.>next>postcss` |
+| Dependencias directas | 58 | 20 | 20 |
+| First Load JS de `/` | 114 kB | ≈123 kB | 123 kB |
+| axe: escritorio / tableta / móvil / movimiento reducido | 1 / 1 / 2 / 1 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 (también 0 sin JavaScript) |
+| `h1` | 2 | 1 | 1 en todos los escenarios |
+| Fotos al abrir en el móvil (`img`) | 8 | 4–5 | 5 (en escritorio y tableta siguen siendo 8) |
+| `anim` con movimiento reducido | 2 | 0 | 0 |
+| Galería con teclado (Enter, Escape, foco de vuelta, clic fuera) | No | Sí | Sí: Enter abre el visor, el foco va a «Cerrar», Escape y el clic fuera lo cierran y el foco vuelve a la miniatura; el fondo no se desplaza |
+| Menú móvil con nombre y `aria-expanded` | No | Sí | Sí: «Abrir menú» (`false`) pasa a «Cerrar menú» (`true`), con `aria-controls` válido |
+| Lighthouse móvil (rend. / acces. / b. prácticas / SEO, LCP) | 82 / 90 / 100 / 100, 4,9 s | ≥ 83 / 100 / 100 / 100, ≈4,2 s | 86 / 100 / 100 / 100, 4,2 s (peso de 1171 a 856 KiB) |
+| Lighthouse escritorio | 99 / 96 / 100 / 100 | 99 / 100 / 100 / 100 | 99 / 100 / 100 / 100, LCP 0,9 s (peso de 1171 a 1183 KiB) |
+| `/robots.txt`, `/sitemap.xml`, `/og-image.jpg`, `/favicon.ico` | 404 | 200 | 200 los cuatro |
+| `/no-existe` | 404 en inglés | 404 en español con `noindex` | 404 en español con `noindex` |
+| Cabeceras de seguridad | Ninguna propia | 5, sin `X-Powered-By` | 5 en todas las rutas probadas (portada, 404, `robots.txt`, `sitemap.xml`, imagen, favicon y CSS); sin `X-Powered-By` |
+| SEO | Sin canónica, Open Graph ni datos estructurados | Como PR-08 | Canónica y `og:url` en `https://museoetnologico.es`, Open Graph y Twitter, JSON-LD `Museum` con teléfono en E.164 y 3 bloques de horario, `robots.txt` y sitemap con esa URL, sin `generator` |
+| Texto visible | — | Solo los cambios de PR-07 | Solo los de PR-07: «Almodóvar del Río, Córdoba» en «Ubicación», dirección sin repetir en contacto y pie, y «© 2026» |
+| Espacios pegados | 0 | 0 | 0 |
+| Píxeles distintos en los PR sin cambio visible (02, 03, 04, 06, 08, 09 y 10) | — | 0 | 0 |
+| Altura de la página (escritorio / móvil) | 5327 / 9841 px | Menor (PR-01, PR-05 y PR-07) | 5187 / 9419 px |
+| Teléfono en Markdown y en mensajes de commit | — | Ninguno | Ninguno (salida vacía y `0`) |
 
 ### 13.3 Desviaciones respecto al plan
 
-*Pendiente.* Cualquier diferencia con lo esperado, aunque se resolviera preguntando, y los vetos del propietario aplicados (§11.1).
+**En el código, ninguna.** Cada commit contiene los archivos previstos y el mensaje del plan. El árbol final solo difiere de la copia de prueba validada en este documento, en el `README.md` (la copia de prueba conserva el antiguo) y en un salto de línea final de `package.json` (el original de `main` tampoco lo tiene).
+
+**Vetos del propietario (§11.1): ninguno.** Se aplicaron los valores por defecto: PR-01 con la tipografía de diseño (no PR-01-B), URLs con ancla (PR-04), fotos a sangre (PR-05), contenido de PR-07 y sin incrustación en iframes (PR-09).
+
+**Observaciones que no estaban en el plan** (ninguna cambia el resultado):
+
+1. **ESLint 9.39.5 sale como obsoleto** («no longer supported») al instalarlo. Se mantiene ESLint 9, como indica el plan: `eslint-config-next@15.5.29` admite ESLint `^7.23 || ^8 || ^9`, no la 10. Se resuelve con Next 16 (§11.4).
+2. **Las tipografías no tienen familia genérica de reserva.** El CSS que genera `next/font/local` acaba en `"playfair Fallback"` y `"sourceSans Fallback"`, sin `serif` ni `sans-serif` detrás. Con las fuentes autoalojadas solo se notaría si fallase su descarga. Mejora opcional: añadir `fallback: ["serif"]` y `fallback: ["sans-serif"]` a las dos llamadas a `localFont` de `app/layout.tsx`. No se aplicó porque no estaba en el plan.
+3. **La captura `modal-open.png` de PR-05 muestra una franja blanca de unos 22 px arriba.** Es un artefacto de la captura, no un fallo del sitio: la cabecera sigue en `top = 0` y la página aún se desplazaba por `scroll-behavior: smooth` (`scrollY` 1622 a los 400 ms y 1791 a los 1,9 s). Con `scroll-behavior: auto`, o esperando 1,9 s, la captura sale limpia. No se modificó `museo-audit.mjs`.
+4. **pnpm avisa «Ignored build scripts: @tailwindcss/oxide».** Ya ocurría con el código original y es inofensivo: Tailwind usa binarios precompilados.
+5. **`pnpm audit` sale con código 1** mientras queden los 4 avisos de M40. Es lo esperado hasta pasar a Next 16.
 
 ### 13.4 Lo que no se pudo comprobar
 
-*Pendiente.* Como mínimo, lo de §9.4.
+- **El mapa de Google.** `www.google.com` está bloqueado en este entorno: el proxy rechaza esas conexiones (12 por cada pasada normal de `verificar.sh`) y las capturas lo muestran en blanco, también en el código original. La CSP de PR-09 solo limita `frame-ancestors`, `object-src`, `base-uri` y `form-action`, así que no restringe lo que la página incrusta, pero hay que comprobar el mapa en producción.
+- **Producción.** No se ha subido ni desplegado nada (lo decide el propietario). Tras el despliegue hay que repetir en `https://museoetnologico.es` las rutas, cabeceras y metas de PR-08 y PR-09.
+- **Otros navegadores y dispositivos.** Solo se probó Chromium (Playwright), a 375, 768 y 1280 px. No Safari, Firefox ni móviles reales.
+- **Lectores de pantalla** (NVDA, VoiceOver, TalkBack). Solo axe y la estructura accesible (roles, nombres y foco).
+- **Vista previa al compartir** (Facebook, WhatsApp, X) y prueba de resultados enriquecidos de Google. Solo se validó que el JSON-LD es JSON correcto y que sus datos coinciden con la página.
+- **Lighthouse.** Es una sola pasada contra `next start` en local, no contra Vercel, y varía de una ejecución a otra. Sirve para comparar «antes» y «después» medidos en la misma ejecución, no como dato de campo.
+- **Registros de Vercel** (el despliegue fallido de `84e5f58`).
 
 ### 13.5 Pendiente del propietario
 
-*Pendiente.* Las acciones de §11.2 y §11.3 que sigan abiertas, y la autorización para subir `claude/sharp-galileo-chy3mm` y abrir el PR.
+- **Subir el trabajo.** Las ramas `audit/00-plan` a `audit/11-estado-final` y `claude/sharp-galileo-chy3mm` (que apunta a `audit/11-estado-final`) están solo en local. Falta la autorización para subir `claude/sharp-galileo-chy3mm` y abrir el PR; no se ha hecho ninguna de las dos cosas.
+- **Servicios externos (§11.2).** Siguen abiertas todas las acciones:
+  - P1: activar la renovación automática del dominio.
+  - P2: comprobar «Valid Configuration» de `museoetnologico.es` y `www` en Vercel.
+  - P3: abrir el log del despliegue fallido de `84e5f58`, decidir sobre el alias `museo-etnologico-web.vercel.app`, activar las alertas de Dependabot y borrar las dos ramas remotas ya fusionadas.
+  - Después de fusionar: comprobar en producción el mapa, la galería, el menú móvil, `robots.txt`, `sitemap.xml`, la 404 y las cabeceras.
+- **Contenido (§11.3).** Confirmar «CC-431» (¿A-431?), horarios, precio e instalaciones adaptadas, reseñas y nota 4.8, la URL de la página de Facebook, el parámetro `pb` del mapa, el pie de la foto 2, las mayúsculas de los títulos y el texto de «Nuestra Historia».
+- **Mejoras futuras (§11.4).** Imágenes adaptables (unos 430 KiB menos en el móvil), Next 16 (quita los 4 avisos de `pnpm audit`) y un `LICENSE`.
