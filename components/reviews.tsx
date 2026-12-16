@@ -34,17 +34,19 @@ const googleReviews = [
   },
 ]
 
-// Componente para mostrar estrellas según la valoración
-const RatingStars = ({ rating }: { rating: number }) => {
+// Componente para mostrar estrellas según la valoración.
+// Con `label` se anuncia como imagen ("5 de 5 estrellas"); sin él es decorativo.
+const RatingStars = ({ rating, label }: { rating: number; label?: string }) => {
   return (
-    <div className="flex">
+    <span className="flex" {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}>
       {Array.from({ length: 5 }).map((_, index) => (
         <Star
           key={index}
+          aria-hidden="true"
           className={`h-4 w-4 ${index < rating ? "text-yellow-500 fill-yellow-500" : "text-gray-300"}`}
         />
       ))}
-    </div>
+    </span>
   )
 }
 
@@ -58,7 +60,7 @@ export function Reviews() {
             Experiencias y opiniones de quienes han disfrutado de nuestro museo
           </p>
           <div className="flex items-center justify-center mt-4">
-            <Badge className="bg-green-600 hover:bg-green-700 text-white px-3 py-1 text-sm flex items-center gap-2">
+            <Badge className="bg-green-700 text-white px-3 py-1 text-sm flex items-center gap-2">
               <span className="font-bold text-lg">4.8</span>
               <RatingStars rating={5} />
               <span className="ml-1">en Google</span>
@@ -78,14 +80,12 @@ export function Reviews() {
                 <CardHeader>
                   <div className="flex justify-between items-start mb-2">
                     <div className="flex items-center">
-                      <div className="w-10 h-10 rounded-full overflow-hidden mr-3">
-                      </div>
                       <div>
                         <CardTitle className="font-serif text-lg text-primary">{review.author}</CardTitle>
                         <p className="text-xs text-muted-foreground">{review.date}</p>
                       </div>
                     </div>
-                    <RatingStars rating={review.rating} />
+                    <RatingStars rating={review.rating} label={`${review.rating} de 5 estrellas`} />
                   </div>
                 </CardHeader>
                 <CardContent>

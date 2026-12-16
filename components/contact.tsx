@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { MapPin, Phone, Clock } from "lucide-react"
+import { telefono } from "@/lib/site"
 
 export function Contact() {
   return (
@@ -24,8 +25,7 @@ export function Contact() {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground">
-                  CC-431, 14720 Almodóvar del Río, Córdoba<br />
-                  14720 Almodóvar del Río
+                  CC-431, 14720 Almodóvar del Río
                   <br />
                   Córdoba, España
                 </p>
@@ -41,12 +41,12 @@ export function Contact() {
               </CardHeader>
               <CardContent>
                 <div className="space-y-2 text-muted-foreground">
-                  <div className="flex justify-between">
-                    <span>Lunes - Sábados:</span>
+                  <div className="flex flex-wrap justify-between gap-x-4">
+                    <span className="whitespace-nowrap">Lunes - Sábados:</span>
                     <span>9:30 - 14:00 / 17:00 - 20:00</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span>Domingos:</span>
+                  <div className="flex flex-wrap justify-between gap-x-4">
+                    <span className="whitespace-nowrap">Domingos:</span>
                     <span>10:00 - 14:00</span>
                   </div>
                 </div>
@@ -63,7 +63,9 @@ export function Contact() {
               <CardContent className="space-y-3">
                 <div className="flex items-center text-muted-foreground">
                   <Phone className="mr-3 h-4 w-4" />
-                  <span>+34 649 45 25 80</span>
+                  <a href={`tel:${telefono.e164}`} className="hover:text-primary transition-colors">
+                    {telefono.visible}
+                  </a>
                 </div>
               </CardContent>
             </Card>

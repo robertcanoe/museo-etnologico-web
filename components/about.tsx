@@ -43,8 +43,7 @@ export function About() {
                 <MapPin className="h-8 w-8 text-primary" />
               </div>
               <h4 className="font-serif text-xl font-bold text-primary mb-2">Ubicación</h4>
-              <p className="text-muted-foreground mb-3">
-              </p>
+              <p className="text-muted-foreground mb-3">Almodóvar del Río, Córdoba</p>
               <a 
                 href="#contacto" 
                 className="inline-flex items-center justify-center px-4 py-2 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-medium text-sm gap-2"
