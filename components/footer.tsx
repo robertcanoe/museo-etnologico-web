@@ -1,4 +1,5 @@
 import { Facebook, Instagram } from "lucide-react"
+import { telefono } from "@/lib/site"
 
 export function Footer() {
   return (
@@ -74,16 +75,19 @@ export function Footer() {
           <div>
             <h4 className="font-serif font-bold text-lg mb-4">Contacto</h4>
             <div className="space-y-2 text-primary-foreground/80 text-sm">
-              <p>CC-431, 14720 Almodóvar del Río, Córdoba</p>
-              <p>14720 Almodóvar del Río</p>
+              <p>CC-431, 14720 Almodóvar del Río</p>
               <p>Córdoba, España</p>
-              <p className="mt-3">+34 649 45 25 80</p>
+              <p className="mt-3">
+                <a href={`tel:${telefono.e164}`} className="hover:text-primary-foreground transition-colors">
+                  {telefono.visible}
+                </a>
+              </p>
             </div>
           </div>
         </div>
 
         <div className="border-t border-primary-foreground/20 mt-8 pt-8 text-center text-primary-foreground/60 text-sm">
-          <p>&copy; 2025 Museo Etnológico de Almodóvar del Río. Todos los derechos reservados.</p>
+          <p>&copy; {new Date().getFullYear()} Museo Etnológico de Almodóvar del Río. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

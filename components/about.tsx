@@ -25,24 +25,25 @@ export function About() {
               por utensilios domésticos y objetos ceremoniales que narran la historia de nuestro pueblo.
             </p>
           </div>
-          <div className="hover-lift">
+          <div>
             <img
               src="/foto-interior.webp"
               alt="Interior del museo"
+              loading="lazy"
+              decoding="async"
               className="w-full h-80 object-cover rounded-lg shadow-lg"
             />
           </div>
         </div>
 
         <div className="grid md:grid-cols-3 gap-8">
-          <Card className="hover-lift">
+          <Card>
             <CardContent className="p-6 text-center">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <MapPin className="h-8 w-8 text-primary" />
               </div>
               <h4 className="font-serif text-xl font-bold text-primary mb-2">Ubicación</h4>
-              <p className="text-muted-foreground mb-3">
-              </p>
+              <p className="text-muted-foreground mb-3">Almodóvar del Río, Córdoba</p>
               <a 
                 href="#contacto" 
                 className="inline-flex items-center justify-center px-4 py-2 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-medium text-sm gap-2"
@@ -53,7 +54,7 @@ export function About() {
             </CardContent>
           </Card>
 
-          <Card className="hover-lift">
+          <Card>
             <CardContent className="p-6 text-center">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="h-8 w-8 text-primary" />
@@ -66,7 +67,7 @@ export function About() {
             </CardContent>
           </Card>
 
-          <Card className="hover-lift">
+          <Card>
             <CardContent className="p-6 text-center">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="h-8 w-8 text-primary" />

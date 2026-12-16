@@ -5,12 +5,14 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    # Solo Next.js y React, que son los que traen los parches de seguridad del servidor.
+    # Solo Next.js y React, que son los que traen los parches de seguridad del servidor,
+    # y eslint-config-next, que debe ir siempre en la misma versión que next.
     # Si algún día activas las actualizaciones de seguridad de Dependabot, quita este bloque "allow".
     allow:
       - dependency-name: "next"
       - dependency-name: "react"
       - dependency-name: "react-dom"
+      - dependency-name: "eslint-config-next"
     # Sin saltos de versión mayor (pasar a Next 16 requiere revisar el código)
     ignore:
       - dependency-name: "*"
@@ -22,3 +24,4 @@ updates:
           - "next"
           - "react"
           - "react-dom"
+          - "eslint-config-next"
