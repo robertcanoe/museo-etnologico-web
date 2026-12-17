@@ -3,7 +3,7 @@ import { telefono } from "@/lib/site"
 
 export function Footer() {
   return (
-    <footer className="bg-primary text-primary-foreground py-12">
+    <footer className="bg-inverse text-inverse-foreground py-12">
       <div className="container mx-auto px-4">
         <div className="grid md:grid-cols-4 gap-8">
           {/* Museum Info */}

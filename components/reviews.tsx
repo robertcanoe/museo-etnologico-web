@@ -52,7 +52,7 @@ const RatingStars = ({ rating, label }: { rating: number; label?: string }) => {
 
 export function Reviews() {
   return (
-    <section id="reseñas" className="py-20 bg-secondary/30">
+    <section id="reseñas" className="py-20 bg-secondary">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">Lo que dicen nuestros visitantes</h2>
