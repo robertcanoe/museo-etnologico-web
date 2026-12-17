@@ -55,7 +55,7 @@ export function Reviews() {
     <section id="reseñas" className="py-20 bg-secondary">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">Lo que dicen nuestros visitantes</h2>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">Lo que dicen nuestros visitantes</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Experiencias y opiniones de quienes han disfrutado de nuestro museo
           </p>
@@ -70,7 +70,7 @@ export function Reviews() {
 
         {/* Google Reviews */}
         <div>
-          <h3 className="font-serif text-2xl font-bold text-primary mb-8 flex items-center">
+          <h3 className="font-heading text-2xl font-bold text-primary mb-8 flex items-center">
             <Users className="mr-3 h-6 w-6" />
             Reseñas de Google
           </h3>
@@ -81,7 +81,7 @@ export function Reviews() {
                   <div className="flex justify-between items-start mb-2">
                     <div className="flex items-center">
                       <div>
-                        <CardTitle className="font-serif text-lg text-primary">{review.author}</CardTitle>
+                        <CardTitle className="font-heading text-lg text-primary">{review.author}</CardTitle>
                         <p className="text-xs text-muted-foreground">{review.date}</p>
                       </div>
                     </div>

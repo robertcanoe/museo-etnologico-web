@@ -10,10 +10,10 @@ export function Footer() {
           <div className="md:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
               <div className="w-10 h-10 bg-primary-foreground/20 rounded-lg flex items-center justify-center">
-                <span className="text-primary-foreground font-serif font-bold text-lg">M</span>
+                <span className="text-primary-foreground font-heading font-bold text-lg">M</span>
               </div>
               <div>
-                <h3 className="font-serif font-bold text-lg">Museo Etnológico</h3>
+                <h3 className="font-heading font-bold text-lg">Museo Etnológico</h3>
                 <p className="text-sm opacity-80">Almodóvar del Río</p>
               </div>
             </div>
@@ -41,7 +41,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="font-serif font-bold text-lg mb-4">Enlaces Rápidos</h4>
+            <h4 className="font-heading font-bold text-lg mb-4">Enlaces Rápidos</h4>
             <ul className="space-y-2 text-primary-foreground/80">
               <li>
                 <a href="#inicio" className="hover:text-primary-foreground transition-colors">
@@ -73,7 +73,7 @@ export function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="font-serif font-bold text-lg mb-4">Contacto</h4>
+            <h4 className="font-heading font-bold text-lg mb-4">Contacto</h4>
             <div className="space-y-2 text-primary-foreground/80 text-sm">
               <p>CC-431, 14720 Almodóvar del Río</p>
               <p>Córdoba, España</p>

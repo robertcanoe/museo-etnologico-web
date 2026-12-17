@@ -7,7 +7,7 @@ export function Contact() {
     <section id="contacto" className="py-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">Información de Contacto</h2>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">Información de Contacto</h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Planifica tu visita y descubre todo lo que tenemos preparado para ti
           </p>
@@ -18,7 +18,7 @@ export function Contact() {
           <div className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center font-serif text-xl text-primary">
+                <CardTitle className="flex items-center font-heading text-xl text-primary">
                   <MapPin className="mr-3 h-6 w-6" />
                   Ubicación
                 </CardTitle>
@@ -34,7 +34,7 @@ export function Contact() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center font-serif text-xl text-primary">
+                <CardTitle className="flex items-center font-heading text-xl text-primary">
                   <Clock className="mr-3 h-6 w-6" />
                   Horarios de Visita
                 </CardTitle>
@@ -55,7 +55,7 @@ export function Contact() {
 
             <Card>
               <CardHeader>
-                <CardTitle className="flex items-center font-serif text-xl text-primary">
+                <CardTitle className="flex items-center font-heading text-xl text-primary">
                   <Phone className="mr-3 h-6 w-6" />
                   Contacto
                 </CardTitle>
@@ -95,7 +95,7 @@ export function Contact() {
         <div className="mt-12 text-center">
           <Card>
             <CardContent className="p-8">
-              <h3 className="font-serif text-2xl font-bold text-primary mb-4">Información para Visitantes</h3>
+              <h3 className="font-heading text-2xl font-bold text-primary mb-4">Información para Visitantes</h3>
               <div className="grid md:grid-cols-3 gap-6 text-muted-foreground">
                 <div>
                   <h4 className="font-semibold text-foreground mb-2">Entrada 6€</h4>
