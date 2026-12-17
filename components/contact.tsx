@@ -40,15 +40,14 @@ export function Contact() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-2 text-muted-foreground">
-                  <div className="flex flex-wrap justify-between gap-x-4">
-                    <span className="whitespace-nowrap">Lunes - Sábados:</span>
-                    <span>9:30 - 14:00 / 17:00 - 20:00</span>
-                  </div>
-                  <div className="flex flex-wrap justify-between gap-x-4">
-                    <span className="whitespace-nowrap">Domingos:</span>
-                    <span>10:00 - 14:00</span>
-                  </div>
+                <div className="grid gap-y-1 text-muted-foreground sm:grid-cols-[auto_1fr] sm:gap-x-6 sm:gap-y-2">
+                  <span className="font-semibold text-foreground">Lunes - Sábados:</span>
+                  <span>
+                    <span className="whitespace-nowrap">9:30 - 14:00 /</span>{" "}
+                    <span className="whitespace-nowrap">17:00 - 20:00</span>
+                  </span>
+                  <span className="mt-2 font-semibold text-foreground sm:mt-0">Domingos:</span>
+                  <span>10:00 - 14:00</span>
                 </div>
               </CardContent>
             </Card>
@@ -62,8 +61,7 @@ export function Contact() {
               </CardHeader>
               <CardContent className="space-y-3">
                 <div className="flex items-center text-muted-foreground">
-                  <Phone className="mr-3 h-4 w-4" />
-                  <a href={`tel:${telefono.e164}`} className="hover:text-primary transition-colors">
+                  <a href={`tel:${telefono.e164}`} className="inline-flex min-h-11 items-center hover:text-primary transition-colors">
                     {telefono.visible}
                   </a>
                 </div>
@@ -73,7 +71,7 @@ export function Contact() {
 
           {/* Google Maps Embed */}
           <div>
-            <Card className="h-full">
+            <Card className="h-full overflow-hidden py-0">
               <CardContent className="p-0 h-full min-h-[400px]">
                 <iframe 
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3156.641123456789!2d-5.0078649!3d37.8158512!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6d2ba4d429df33%3A0x72146820629fafae!2sMuseo%20Etnol%C3%B3gico%20de%20Almod%C3%B3var%20del%20R%C3%ADo!5e0!3m2!1ses!2ses!4v1720897382938!5m2!1ses!2ses" 
@@ -98,16 +96,16 @@ export function Contact() {
               <h3 className="font-heading text-2xl font-bold text-primary mb-4">Información para Visitantes</h3>
               <div className="grid md:grid-cols-3 gap-6 text-muted-foreground">
                 <div>
-                  <h4 className="font-semibold text-foreground mb-2">Entrada 6€</h4>
-                  <p className="text-sm">El acceso al museo tiene un coste de 6€ por persona.</p>
+                  <h4 className="text-lg font-semibold text-foreground mb-2">Entrada 6€</h4>
+                  <p className="text-base">El acceso al museo tiene un coste de 6€ por persona.</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-2">Visitas Guiadas</h4>
-                  <p className="text-sm">Disponibles previa cita. Consulta disponibilidad por teléfono.</p>
+                  <h4 className="text-lg font-semibold text-foreground mb-2">Visitas Guiadas</h4>
+                  <p className="text-base">Disponibles previa cita. Consulta disponibilidad por teléfono.</p>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-foreground mb-2">Accesibilidad</h4>
-                  <p className="text-sm">Instalaciones adaptadas para personas con movilidad reducida.</p>
+                  <h4 className="text-lg font-semibold text-foreground mb-2">Accesibilidad</h4>
+                  <p className="text-base">Instalaciones adaptadas para personas con movilidad reducida.</p>
                 </div>
               </div>
             </CardContent>
