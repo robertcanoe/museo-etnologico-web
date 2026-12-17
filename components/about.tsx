@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { MapPin, Clock, Users } from "lucide-react"
+import { MapPin, Landmark, Users } from "lucide-react"
 
 export function About() {
   return (
@@ -57,7 +57,7 @@ export function About() {
           <Card>
             <CardContent className="p-6 text-center">
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Clock className="h-8 w-8 text-primary" />
+                <Landmark className="h-8 w-8 text-primary" />
               </div>
               <h4 className="font-heading text-xl font-semibold text-primary mb-2">Misión</h4>
               <p className="text-muted-foreground">
