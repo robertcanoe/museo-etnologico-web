@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
 import { Star, Quote, Users } from "lucide-react"
 
 // Reseñas publicadas en Google Maps (copiadas a mano; revisar de vez en cuando)
@@ -101,14 +102,15 @@ export function Reviews() {
             ))}
           </div>
           <div className="mt-12 text-center">
-            <a 
-              href="https://www.google.com/maps/place/Museo+Etnol%C3%B3gico+de+Almod%C3%B3var+del+R%C3%ADo/@37.8158512,-5.0078649,17z/data=!4m8!3m7!1s0xd6d2ba4d429df33:0x72146820629fafae!8m2!3d37.8158512!4d-5.0078649!9m1!1b1!16s%2Fg%2F11g9cmvv09?entry=ttu" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2"
-            >
-              Ver todas las reseñas en Google
-            </a>
+            <Button asChild size="lg">
+              <a
+                href="https://www.google.com/maps/place/Museo+Etnol%C3%B3gico+de+Almod%C3%B3var+del+R%C3%ADo/@37.8158512,-5.0078649,17z/data=!4m8!3m7!1s0xd6d2ba4d429df33:0x72146820629fafae!8m2!3d37.8158512!4d-5.0078649!9m1!1b1!16s%2Fg%2F11g9cmvv09?entry=ttu"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ver todas las reseñas en Google
+              </a>
+            </Button>
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { MapPin, Clock, Users } from "lucide-react"
 
@@ -44,13 +45,12 @@ export function About() {
               </div>
               <h4 className="font-heading text-xl font-bold text-primary mb-2">Ubicación</h4>
               <p className="text-muted-foreground mb-3">Almodóvar del Río, Córdoba</p>
-              <a 
-                href="#contacto" 
-                className="inline-flex items-center justify-center px-4 py-2 rounded-md bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-medium text-sm gap-2"
-              >
-                <MapPin className="h-4 w-4" />
-                Ver en el mapa
-              </a>
+              <Button asChild>
+                <a href="#contacto">
+                  <MapPin />
+                  Ver en el mapa
+                </a>
+              </Button>
             </CardContent>
           </Card>
 
