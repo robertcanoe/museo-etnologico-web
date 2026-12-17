@@ -43,13 +43,13 @@ const galleryImages = [
 
 export function Gallery() {
 	return (
-		<section id="galeria" className="py-20">
-			<div className="container mx-auto px-4">
-				<div className="text-center mb-16">
-					<h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">
+		<section id="galeria" className="py-16 md:py-24">
+			<div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div className="text-center mb-12 md:mb-16">
+					<h2 className="font-heading text-3xl md:text-4xl font-bold text-balance text-primary mb-4">
 						Galería
 					</h2>
-					<p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+					<p className="text-lg md:text-xl text-balance text-muted-foreground max-w-xl mx-auto">
 						Descubre nuestra colección de objetos etnológicos que cuentan la
 						historia de Almodóvar del Río
 					</p>
