@@ -1,5 +1,6 @@
+import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { MapPin, Phone, Clock } from "lucide-react"
+import { MapPin, Phone, Clock, Navigation } from "lucide-react"
 import { telefono } from "@/lib/site"
 
 export function Contact() {
@@ -29,6 +30,16 @@ export function Contact() {
                   <br />
                   Córdoba, España
                 </p>
+                <Button asChild className="mt-4">
+                  <a
+                    href="https://www.google.com/maps/dir/?api=1&destination=37.8158512%2C-5.0078649"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Navigation />
+                    Cómo llegar
+                  </a>
+                </Button>
               </CardContent>
             </Card>
 
