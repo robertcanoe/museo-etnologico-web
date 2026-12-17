@@ -5227,64 +5227,82 @@ En esta prueba, las puntuaciones no variaron entre pasadas; solo se movió el TB
 
 | PR | Rama | Commit | Archivos | Notas |
 |---|---|---|---|---|
-| 00 | `design/00-plan` | | | Este plan |
-| 01 | `design/01-paleta` | | | |
-| 02 | `design/02-foco` | | | |
-| 03 | `design/03-titulos` | | | |
-| 04 | `design/04-botones` | | | |
-| 05 | `design/05-ancho-ritmo` | | | |
-| 06 | `design/06-cabecera` | | | |
-| 07 | `design/07-portada` | | | |
-| 08 | `design/08-museo` | | | |
-| 09 | `design/09-galeria` | | | |
-| 10 | `design/10-resenas` | | | |
-| 11 | `design/11-contacto` | | | |
-| 12 | `design/12-pie` | | | |
-| 13 | `design/13-como-llegar` | | | |
-| 14 | `design/14-icono-mision` | | | |
-| 15 | `design/15-resultados` | | | Esta sección |
+| 00 | `design/00-plan` | 5bdb945 | 1 archivo | Este plan |
+| 01 | `design/01-paleta` | d5c588f | 5 archivos | Con solo este PR, el foco baja a 0 de 18 (estado intermedio, §7, PR-01) |
+| 02 | `design/02-foco` | 7ae5cca | 6 archivos | Se aplicó justo después de PR-01 |
+| 03 | `design/03-titulos` | eee89ca | 13 archivos | Borra los 2 archivos de Playfair Display |
+| 04 | `design/04-botones` | 866979c | 4 archivos | Estado intermedio: los textos bajo el contraste AA pasan de 6 y 6 a 7 y 7 hasta PR-07 (§7, PR-04) |
+| 05 | `design/05-ancho-ritmo` | ca5d280 | 5 archivos | Estado intermedio: el espacio al saltar a una sección baja a -13 / 19 px hasta PR-06 (§7, PR-05) |
+| 06 | `design/06-cabecera` | f438a7f | 2 archivos | Se aplicó justo después de PR-05 |
+| 07 | `design/07-portada` | eb8c42b | 1 archivo | Corrige los dos textos de la portada que PR-04 dejó bajo el umbral |
+| 08 | `design/08-museo` | e2fed84 | 1 archivo | |
+| 09 | `design/09-galeria` | c7d135b | 1 archivo | También se comparó a 768 px |
+| 10 | `design/10-resenas` | 9c558c0 | 1 archivo | |
+| 11 | `design/11-contacto` | 52c1bb0 | 1 archivo | |
+| 12 | `design/12-pie` | c78ffd0 | 1 archivo | |
+| 13 | `design/13-como-llegar` | 7bbb75f | 1 archivo | |
+| 14 | `design/14-icono-mision` | f4634aa | 1 archivo | |
+| 15 | `design/15-resultados` | este commit | 1 archivo | Esta sección |
 
 ### 13.2 Cifras finales
 
 | Medida | Antes (`1811507`) | Esperado | Obtenido |
 |---|---|---|---|
-| Build, `pnpm lint` y `pnpm typecheck` | Correctos | Correctos, 0 problemas | |
-| axe (5 escenarios) | 0 | 0 | |
-| Textos por debajo del contraste AA (375 / 1280) | 7 / 8 | 0 / 0 | |
-| Textos con contraste justo (375 / 1280) | 33 / 33 | 0 / 0 | |
-| Gráficos por debajo de 3:1 | Estrellas a 1,91:1 | 0 | |
-| Textos de menos de 16 px a 375 | 22 | 0 | |
-| Zonas táctiles de menos de 24 / de menos de 44 px a 375 | 6 / 14 | 0 / 0 | |
-| Paradas de foco que cumplen | 2 de 18 | 19 de 19 | |
-| Espacio al saltar a una sección (375 / 1280) | 3 / 3 px | 63 / 95 px | |
-| Línea más larga de párrafo a 1536 | 108 | ≤ 75 | |
-| Palabras sueltas en subtítulos (1280 / 1536) | 1 / 1 | 0 / 0 | |
-| Portada: h1 tapado (14 tamaños de pantalla) | 5 de 14 | 0 | |
-| Animaciones continuas | 2 | 0 | |
-| `h1` / desbordamiento / `ocultos` | 1 / 0 / 0 | 1 / 0 / 0 | |
-| CLS móvil / escritorio | | 0 / 0 | |
-| Lighthouse móvil (mediana de 3: rendimiento / accesibilidad / buenas prácticas / SEO) | | Ninguna por debajo | |
-| Lighthouse escritorio (mediana de 3) | | Ninguna por debajo | |
-| Peso al cargar, móvil / escritorio | 805 / 1131 KiB | ≤ 805 / ≤ 1131 KiB | |
-| Fuentes al cargar | 66 KiB, 2 archivos | 28 KiB, 1 archivo | |
-| Altura de la página (375 / 1280) | 9419 / 5187 px | La que dé la copia final | |
-| Texto visible | — | Igual, salvo «Cómo llegar» | |
-| Píxeles distintos en las zonas que no debían cambiar | — | 0 en todos los PRs | |
-| Archivos intocables (§9.2) | — | Sin cambios | |
-| Teléfono en Markdown y en commits | — | Ninguno (vacío y `0`) | |
+| Build, `pnpm lint` y `pnpm typecheck` | Correctos | Correctos, 0 problemas | Correctos, sin avisos; 4 de 4 rutas estáticas |
+| axe (5 escenarios) | 0 | 0 | 0 / 0 / 0 / 0 / 0 |
+| Textos por debajo del contraste AA (375 / 1280) | 7 / 8 | 0 / 0 | 0 / 0 |
+| Textos con contraste justo (375 / 1280) | 33 / 33 | 0 / 0 | 0 / 0 |
+| Gráficos por debajo de 3:1 | Estrellas a 1,91:1 | 0 | 0 (las estrellas, a 3,64:1) |
+| Textos de menos de 16 px a 375 | 22 | 0 | 0 |
+| Zonas táctiles de menos de 24 / de menos de 44 px a 375 | 6 / 14 | 0 / 0 | 0 / 0 (de 21) |
+| Paradas de foco que cumplen | 2 de 18 | 19 de 19 | 19 de 19 |
+| Espacio al saltar a una sección (375 / 1280) | 3 / 3 px | 63 / 95 px | 63 / 95 px |
+| Línea más larga de párrafo a 1536 | 108 | ≤ 75 | 68 (sin contar la línea del copyright, §10) |
+| Palabras sueltas en subtítulos (1280 / 1536) | 1 / 1 | 0 / 0 | 0 / 0 |
+| Portada: h1 tapado (14 tamaños de pantalla) | 5 de 14 | 0 | 0 de 14 |
+| Animaciones continuas | 2 | 0 | 0 |
+| `h1` / desbordamiento / `ocultos` | 1 / 0 / 0 | 1 / 0 / 0 | 1 / 0 / 0 |
+| CLS móvil / escritorio | | 0 / 0 | 0,000 / 0,000 (en las 3 pasadas de cada lado) |
+| Lighthouse móvil (mediana de 3: rendimiento / accesibilidad / buenas prácticas / SEO) | | Ninguna por debajo | 88 / 100 / 100 / 100 (antes, en la misma ejecución: 86 / 100 / 100 / 100) |
+| Lighthouse escritorio (mediana de 3) | | Ninguna por debajo | 99 / 100 / 100 / 100 (antes: 99 / 100 / 100 / 100) |
+| Peso al cargar, móvil / escritorio | 805 / 1131 KiB | ≤ 805 / ≤ 1131 KiB | 768 / 1094 KiB |
+| Fuentes al cargar | 66 KiB, 2 archivos | 28 KiB, 1 archivo | 28 KiB, 1 archivo |
+| Altura de la página (375 / 1280) | 9419 / 5187 px | La que dé la copia final | 9483 / 6001 px |
+| Texto visible | — | Igual, salvo «Cómo llegar» | Igual; solo se añade «Cómo llegar» |
+| Píxeles distintos en las zonas que no debían cambiar | — | 0 en todos los PRs | 0 en los 14 PRs («zonas exigidas de los 14 PRs: ok») |
+| Archivos intocables (§9.2) | — | Sin cambios | Sin cambios (las dos órdenes, vacías) |
+| Teléfono en Markdown y en commits | — | Ninguno (vacío y `0`) | Ninguno (vacío y `0`) |
 
 ### 13.3 Desviaciones respecto al plan
 
-*(Vacío hasta la ejecución.)*
+Todas las cifras de §13.2 son las esperadas. Lo único que no coincidió con lo que escribe el plan:
+
+- **Peso de los PRs, hasta 1 KiB más de lo escrito.** En los 14 PRs alguna cifra de peso sale 1 KiB por encima de la de su «Resultado medido», y ninguna más que eso. PR-01 y PR-02 miden 806 / 1132 KiB en lugar de 805 / 1131, y de PR-03 a PR-08 el «después» mide 768 / 1094 en lugar de 767 / 1093. De PR-09 a PR-14 el móvil sigue 1 KiB por encima (768 en lugar de 767), pero el de escritorio coincide con el plan (1094), salvo el «antes» de PR-09 (1094 en lugar de 1093). Queda dentro de la tolerancia de 2 KiB de §7.1.
+  - **Causa:** en la ejecución real, el documento del plan está en el árbol (viene en `design/00-plan`), y Tailwind 4 lee los `.md` buscando clases. Con compilaciones limpias, el CSS de `1811507` pasa de 42 767 a 49 659 bytes (6 892 más; 930 más con gzip) solo con poner `DESIGN_IMPROVEMENT_PLAN.md` en la raíz.
+  - **En el árbol final el efecto es menor:** el mismo documento añade 2 996 bytes (317 con gzip), de 45 450 a 48 446 bytes, compilado el árbol final con y sin él. El CSS mide lo mismo con §13 vacía que con §13 rellena. Los 768 / 1094 KiB de §13.2 ya lo incluyen, y la comparación con `1811507` (805 / 1131 KiB, sin el documento) no cambia de sentido.
+- **Redacción del peso en PR-07 y PR-09.** El plan escribe «767 → 767; 1093 → 1093» (PR-07) y «767 → 767; 1093 → 1094» (PR-09). La ejecución mide «sin cambios» (768; 1094) en los dos: diferencias de 1 KiB, por el motivo de arriba.
+- **TBT de Lighthouse.** La mediana no coincide con la de la prueba de §12.3: 75 → 72 ms en móvil (en la prueba, 83 → 67) y 5 → 6 ms en escritorio (6 → 0). Varía entre pasadas (en móvil, de 65 a 117 ms) y no decide el resultado: el criterio son las puntuaciones y el CLS. Las puntuaciones no variaron entre pasadas, salvo una de rendimiento en móvil antes del cambio (87 en una pasada y 86 en las otras dos).
 
 ### 13.4 Vetos aplicados
 
-*(Vacío hasta la ejecución.)*
+Ninguno. Tras el resumen de entrega, el propietario pidió aplicar los cambios sin vetar ninguno de los seis puntos de §11.2: los 14 PRs se aplicaron con sus valores por defecto.
 
 ### 13.5 Lo que no se pudo comprobar
 
-*(Vacío hasta la ejecución.)*
+Lo de §9.5, que sigue sin poder comprobarse aquí:
+- **El mapa de Google y «Cómo llegar».** google.com está bloqueado: el mapa se simuló con un recuadro del mismo tamaño y el enlace no se pudo abrir.
+- **Otros navegadores y dispositivos.** Solo se probó Chromium: quedan sin probar Safari (iOS y macOS), Firefox y los móviles reales.
+- **Lectores de pantalla** (NVDA, VoiceOver, TalkBack): solo se comprobaron axe y la estructura accesible.
+- **Producción.** No se subió ni se desplegó nada, y Lighthouse se midió en local, contra `next start`: sirve para comparar el antes y el después de una misma ejecución, no como dato de campo.
+- **El gusto.** Las cifras dicen si se lee mejor; si «luce», lo decide el propietario con las capturas.
+
+Y lo que esta ejecución no cubrió:
+- De las zonas que cambian en cada PR se miraron capturas de «antes» y «después» (a 375 y 1280 px, y también a 768 px en PR-09; en PR-02, solo el botón «Cerrar» del visor: el resto del foco se midió, no se miró). De las que debían quedar idénticas solo se comprobaron los 0 px: no se miraron.
+- El efecto del documento del plan sobre el CSS (§13.3) se midió en copias desechables de `1811507` y del árbol final, con compilaciones limpias; no se midió en producción.
 
 ### 13.6 Pendiente del propietario
 
-*(Vacío hasta la ejecución.)*
+- **Fusionar y desplegar.** Ninguna rama se ha subido y no hay PRs abiertos: fusionar y desplegar lo decide el propietario. Las ramas están apiladas, cada una sale de la anterior (§8.1), y cualquiera se puede revertir por separado con las dependencias de §7.
+- **Comprobar en producción** lo de §11.5: que el mapa llega a los bordes de su tarjeta, que «Cómo llegar» abre Google Maps con la ruta hasta el museo, la portada en un iPhone (Safari) y en un Android, la galería en una tableta, y el menú móvil y el visor de fotos.
+- **Decisiones de §11.3 y §11.4.** Los cambios visibles de §11.3 están aplicados y no se pueden vetar por separado: si alguno no gusta, se revierte con su PR. Cambiar la foto destacada de la galería exige cambiar el orden de las fotos, que es contenido. Sigue abierto todo el contenido pendiente de la auditoría de §11.4: este plan no tocó ninguno.
+- **El documento del plan y el CSS.** Si `DESIGN_IMPROVEMENT_PLAN.md` se fusiona en `main`, Tailwind 4 lo lee y el CSS de producción pesa unos 0,3 KiB más (gzip) por clases que solo aparecen en el documento (§13.3). Decide el propietario si el documento se fusiona o se queda en su rama.
