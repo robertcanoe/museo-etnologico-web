@@ -3,49 +3,45 @@ import { ArrowRight } from "lucide-react"
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden [--ring:var(--background)]">
+    <section id="inicio" className="relative flex min-h-[100svh] flex-col justify-end pt-16 [--ring:var(--background)]">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
           src="/foto-entrada-header.webp"
           alt="Museo Etnológico de Almodóvar del Río"
           fetchPriority="high"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-left"
         />
-        <div className="absolute inset-0 bg-black/40"></div>
+        {/* Velo más oscuro abajo, donde va el texto */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/50 to-black/10"></div>
       </div>
 
       {/* Content */}
-      <div className="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
-        <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold mb-6">
-          Descubre la Historia Viva de Almodóvar del Río
-        </h1>
-        <p className="text-lg md:text-xl mb-8 max-w-2xl mx-auto opacity-90">
-          Explora nuestras colecciones etnológicas y sumérgete en la cultura local que ha definido nuestra región
-          durante siglos.
-        </p>
-        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
-            <a href="#contacto">
-              Visítanos
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </a>
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="border-white text-white hover:bg-white hover:text-primary bg-transparent"
-          >
-            <a href="#galeria">Ver Galería</a>
-          </Button>
-        </div>
-      </div>
-
-      {/* Scroll Indicator (decorativo) */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 motion-safe:animate-bounce" aria-hidden="true">
-        <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-white rounded-full mt-2 motion-safe:animate-pulse"></div>
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pt-10 pb-16 text-white sm:px-6 md:pb-24 lg:px-8">
+        <div className="max-w-3xl">
+          <h1 className="font-heading text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+            Descubre la Historia Viva de Almodóvar del Río
+          </h1>
+          <p className="mt-5 max-w-xl text-lg text-pretty md:text-xl">
+            Explora nuestras colecciones etnológicas y sumérgete en la cultura local que ha definido nuestra región
+            durante siglos.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
+            <Button asChild size="lg" className="bg-background text-primary hover:bg-secondary">
+              <a href="#contacto">
+                Visítanos
+                <ArrowRight className="size-5" />
+              </a>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-white bg-transparent text-white hover:bg-white/15 hover:text-white"
+            >
+              <a href="#galeria">Ver Galería</a>
+            </Button>
+          </div>
         </div>
       </div>
     </section>
