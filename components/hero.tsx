@@ -26,8 +26,14 @@ export function Hero() {
             Explora nuestras colecciones etnológicas y sumérgete en la cultura local que ha definido nuestra región
             durante siglos.
           </p>
+          {/* En móvil los botones van apilados y con el texto a la izquierda; los dos con el mismo borde y el mismo
+              relleno, para que la V de «Visítanos» y la de «Ver Galería» queden en la misma vertical */}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
-            <Button asChild size="lg" className="bg-background text-primary hover:bg-secondary">
+            <Button
+              asChild
+              size="lg"
+              className="bg-background text-primary hover:bg-secondary max-sm:justify-start max-sm:border-2 max-sm:border-transparent max-sm:has-[>svg]:px-7"
+            >
               <a href="#contacto">
                 Visítanos
                 <ArrowRight className="size-5" />
@@ -37,7 +43,7 @@ export function Hero() {
               asChild
               size="lg"
               variant="outline"
-              className="border-white bg-transparent text-white hover:bg-white/15 hover:text-white"
+              className="border-white bg-transparent text-white hover:bg-white/15 hover:text-white max-sm:justify-start"
             >
               <a href="#galeria">Ver Galería</a>
             </Button>
