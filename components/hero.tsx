@@ -26,13 +26,15 @@ export function Hero() {
             Explora nuestras colecciones etnológicas y sumérgete en la cultura local que ha definido nuestra región
             durante siglos.
           </p>
-          {/* En móvil los botones van apilados y con el texto a la izquierda; los dos con el mismo borde y el mismo
-              relleno, para que la V de «Visítanos» y la de «Ver Galería» queden en la misma vertical */}
+          {/* En móvil los botones van apilados y a todo el ancho. Con el texto centrado, la V de «Visítanos» y la de
+              «Ver Galería» no coinciden porque los textos miden distinto. Por eso los dos empiezan en el mismo punto,
+              a 2,5 em a la izquierda del centro del botón: las V quedan alineadas y cada texto, a menos de 4 px del
+              centro. El primero lleva un borde transparente de 2 px para que el hueco interior sea igual en los dos */}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:gap-4">
             <Button
               asChild
               size="lg"
-              className="bg-background text-primary hover:bg-secondary max-sm:justify-start max-sm:border-2 max-sm:border-transparent max-sm:has-[>svg]:px-7"
+              className="bg-background text-primary hover:bg-secondary max-sm:justify-start max-sm:border-2 max-sm:border-transparent max-sm:has-[>svg]:pl-[calc(50%-2.5em-2px)]"
             >
               <a href="#contacto">
                 Visítanos
@@ -43,7 +45,7 @@ export function Hero() {
               asChild
               size="lg"
               variant="outline"
-              className="border-white bg-transparent text-white hover:bg-white/15 hover:text-white max-sm:justify-start"
+              className="border-white bg-transparent text-white hover:bg-white/15 hover:text-white max-sm:justify-start max-sm:pl-[calc(50%-2.5em-2px)]"
             >
               <a href="#galeria">Ver Galería</a>
             </Button>
