@@ -57,14 +57,14 @@ export function Gallery() {
 
 				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 					{galleryImages.map((image) => (
-						<Card key={image.id} className="overflow-hidden group py-0 gap-0">
+						<Card key={image.id} className="overflow-hidden group py-0 gap-0 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
 							{/* Un diálogo por imagen: Radix gestiona el foco (entra, queda atrapado y vuelve al botón), Escape y clic fuera */}
 							<Dialog>
 								<DialogTrigger asChild>
 									<button
 										type="button"
 										aria-label={`Ampliar imagen: ${image.title}`}
-										className="relative block w-full cursor-pointer text-left outline-none focus-visible:ring-[3px] focus-visible:ring-inset focus-visible:ring-ring"
+										className="relative block w-full cursor-pointer text-left focus-visible:outline-none"
 									>
 										<img
 											src={image.src}
@@ -81,11 +81,11 @@ export function Gallery() {
 								</DialogTrigger>
 								<DialogContent
 									showCloseButton={false}
-									className="sm:max-w-4xl border-none bg-transparent p-0 shadow-none text-white"
+									className="sm:max-w-4xl border-none bg-transparent p-0 shadow-none text-white [--ring:var(--background)]"
 								>
 									<div className="relative">
 										<DialogClose
-											className="absolute -top-12 right-0 inline-flex size-9 items-center justify-center rounded-md text-white hover:bg-white/20 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/70"
+											className="absolute -top-12 right-0 inline-flex size-9 items-center justify-center rounded-md text-white hover:bg-white/20"
 											aria-label="Cerrar"
 										>
 											<X className="h-6 w-6" />
