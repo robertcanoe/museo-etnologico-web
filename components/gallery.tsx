@@ -1,6 +1,6 @@
-import { Card } from "@/components/ui/card"
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { X } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 const galleryImages = [
 	{
@@ -41,6 +41,15 @@ const galleryImages = [
 	},
 ]
 
+// Mosaico: la primera foto es la destacada (2×2 en ordenador, a todo el ancho en tableta).
+// La última va a todo el ancho en tableta para no dejar un hueco en la rejilla de dos columnas.
+const mosaico = (index: number) =>
+	index === 0
+		? "sm:col-span-2 sm:aspect-video lg:row-span-2 lg:aspect-auto"
+		: index === galleryImages.length - 1
+			? "sm:col-span-2 sm:aspect-video lg:col-span-1 lg:aspect-[4/3]"
+			: ""
+
 export function Gallery() {
 	return (
 		<section id="galeria" className="py-16 md:py-24">
@@ -55,57 +64,58 @@ export function Gallery() {
 					</p>
 				</div>
 
-				<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-					{galleryImages.map((image) => (
-						<Card key={image.id} className="overflow-hidden group py-0 gap-0 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring">
-							{/* Un diálogo por imagen: Radix gestiona el foco (entra, queda atrapado y vuelve al botón), Escape y clic fuera */}
-							<Dialog>
-								<DialogTrigger asChild>
-									<button
-										type="button"
-										aria-label={`Ampliar imagen: ${image.title}`}
-										className="relative block w-full cursor-pointer text-left focus-visible:outline-none"
-									>
-										<img
-											src={image.src}
-											alt=""
-											loading="lazy"
-											decoding="async"
-											className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
-										/>
-										<span className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></span>
-										<span className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
-											<span className="block text-white font-semibold">{image.title}</span>
-										</span>
-									</button>
-								</DialogTrigger>
-								<DialogContent
-									showCloseButton={false}
-									className="sm:max-w-4xl border-none bg-transparent p-0 shadow-none text-white [--ring:var(--background)]"
+				<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+					{galleryImages.map((image, index) => (
+						// Un diálogo por imagen: Radix gestiona el foco (entra, queda atrapado y vuelve al botón), Escape y clic fuera
+						<Dialog key={image.id}>
+							<DialogTrigger asChild>
+								<button
+									type="button"
+									aria-label={`Ampliar imagen: ${image.title}`}
+									className={cn(
+										"group relative block aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-lg bg-secondary text-left",
+										mosaico(index),
+									)}
 								>
-									<div className="relative">
-										<DialogClose
-											className="absolute -top-12 right-0 inline-flex size-9 items-center justify-center rounded-md text-white hover:bg-white/20"
-											aria-label="Cerrar"
-										>
-											<X className="h-6 w-6" />
-										</DialogClose>
-										<img
-											src={image.src}
-											alt={image.alt}
-											decoding="async"
-											className="max-w-full max-h-[80vh] mx-auto object-contain rounded-lg"
-										/>
-										<div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent rounded-b-lg">
-											<DialogTitle className="text-white text-xl font-semibold leading-normal">
-												{image.title}
-											</DialogTitle>
-											<DialogDescription className="sr-only">{image.alt}</DialogDescription>
-										</div>
-									</div>
-								</DialogContent>
-							</Dialog>
-						</Card>
+									<img
+										src={image.src}
+										alt=""
+										loading="lazy"
+										decoding="async"
+										className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
+									/>
+									{/* Banda oscura opaca al 85 %: el título se lee sobre cualquier foto (9,8:1 en el peor caso) */}
+									<span className="absolute inset-x-0 bottom-0 bg-inverse/85 px-4 py-3">
+										<span className={cn("block text-base font-semibold text-white", index === 0 && "sm:text-lg")}>
+											{image.title}
+										</span>
+									</span>
+								</button>
+							</DialogTrigger>
+							<DialogContent
+								showCloseButton={false}
+								className="sm:max-w-4xl gap-3 border-none bg-transparent p-0 shadow-none text-white [--ring:var(--background)]"
+							>
+								<div className="flex justify-end">
+									<DialogClose
+										className="inline-flex size-11 items-center justify-center rounded-lg bg-white/10 text-white transition-colors hover:bg-white/25"
+										aria-label="Cerrar"
+									>
+										<X className="size-6" />
+									</DialogClose>
+								</div>
+								<img
+									src={image.src}
+									alt={image.alt}
+									decoding="async"
+									className="mx-auto max-h-[70vh] max-w-full rounded-lg object-contain"
+								/>
+								<DialogTitle className="text-center text-lg font-semibold leading-snug text-white md:text-xl">
+									{image.title}
+								</DialogTitle>
+								<DialogDescription className="sr-only">{image.alt}</DialogDescription>
+							</DialogContent>
+						</Dialog>
 					))}
 				</div>
 			</div>
