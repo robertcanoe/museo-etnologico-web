@@ -17,22 +17,26 @@ export function Header() {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center" aria-hidden="true">
-              <span className="text-primary-foreground font-heading font-bold text-lg">M</span>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary" aria-hidden="true">
+              <span className="font-heading text-xl font-bold text-primary-foreground">M</span>
             </div>
-            <div>
-              <p className="font-heading font-bold text-lg text-primary">Museo Etnológico</p>
-              <p className="text-xs text-muted-foreground">Almodóvar del Río</p>
+            <div className="leading-tight">
+              <p className="font-heading text-lg font-bold text-foreground">Museo Etnológico</p>
+              <p className="text-base text-muted-foreground">Almodóvar del Río</p>
             </div>
           </div>
 
           {/* Desktop Navigation */}
-          <nav aria-label="Navegación principal" className="hidden md:flex items-center space-x-8">
+          <nav aria-label="Navegación principal" className="hidden md:flex items-center gap-1">
             {navItems.map((item) => (
-              <a key={item.href} href={item.href} className="text-foreground hover:text-primary transition-colors">
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-lg px-3 py-2 text-base font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary"
+              >
                 {item.label}
               </a>
             ))}
@@ -48,20 +52,20 @@ export function Header() {
             aria-controls="menu-movil"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
           >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            {isMenuOpen ? <X className="size-6" /> : <Menu className="size-6" />}
           </Button>
         </div>
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <nav id="menu-movil" aria-label="Navegación principal" className="md:hidden mt-4 pb-4 border-t border-border pt-4">
-            <div className="flex flex-col space-y-4">
+          <nav id="menu-movil" aria-label="Navegación principal" className="md:hidden border-t border-border py-2">
+            <div className="flex flex-col">
               {navItems.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="text-left text-foreground hover:text-primary transition-colors"
+                  className="rounded-lg px-3 py-3 text-lg font-medium text-foreground transition-colors hover:bg-secondary hover:text-primary"
                 >
                   {item.label}
                 </a>
