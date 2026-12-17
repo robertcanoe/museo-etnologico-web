@@ -44,7 +44,7 @@ const RatingStars = ({ rating, label }: { rating: number; label?: string }) => {
         <Star
           key={index}
           aria-hidden="true"
-          className={`h-4 w-4 ${index < rating ? "text-yellow-500 fill-yellow-500" : "text-gray-300"}`}
+          className={`h-4 w-4 ${index < rating ? "text-star fill-star" : "text-gray-300"}`}
         />
       ))}
     </span>
@@ -61,7 +61,7 @@ export function Reviews() {
             Experiencias y opiniones de quienes han disfrutado de nuestro museo
           </p>
           <div className="flex items-center justify-center mt-4">
-            <Badge className="bg-green-700 text-white px-3 py-1 text-sm flex items-center gap-2">
+            <Badge className="bg-inverse text-inverse-foreground rounded-lg px-3 py-1 text-base flex items-center gap-2">
               <span className="font-bold text-lg">4.8</span>
               <RatingStars rating={5} />
               <span className="ml-1">en Google</span>
@@ -83,7 +83,7 @@ export function Reviews() {
                     <div className="flex items-center">
                       <div>
                         <CardTitle className="font-heading text-lg text-primary">{review.author}</CardTitle>
-                        <p className="text-xs text-muted-foreground">{review.date}</p>
+                        <p className="text-base text-muted-foreground">{review.date}</p>
                       </div>
                     </div>
                     <RatingStars rating={review.rating} label={`${review.rating} de 5 estrellas`} />
@@ -91,12 +91,12 @@ export function Reviews() {
                 </CardHeader>
                 <CardContent>
                   <div className="relative">
-                    <Quote className="absolute -top-2 -left-2 h-6 w-6 text-primary/20 rotate-180" />
-                    <p className="text-muted-foreground pl-4">{review.text}</p>
+                    <Quote className="absolute left-0 top-0 h-6 w-6 text-primary/20 rotate-180" />
+                    <p className="text-muted-foreground pl-8">{review.text}</p>
                   </div>
                 </CardContent>
-                <CardFooter className="pt-0">
-                  <p className="text-xs text-muted-foreground italic">Publicado en Google Maps</p>
+                <CardFooter className="mt-auto pt-0">
+                  <p className="text-base text-muted-foreground italic">Publicado en Google Maps</p>
                 </CardFooter>
               </Card>
             ))}
