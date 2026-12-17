@@ -16,12 +16,12 @@ export function About() {
         <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
           <div>
             <h3 className="font-heading text-2xl font-bold text-primary mb-6">Nuestra Historia</h3>
-            <p className="text-muted-foreground mb-4 leading-relaxed">
+            <p className="text-lg text-muted-foreground mb-4 leading-relaxed">
               El Museo Etnológico de Almodóvar del Río nació con la misión de preservar y difundir el patrimonio
               cultural de nuestra localidad. Desde su fundación, hemos trabajado incansablemente para recopilar,
               conservar y exponer los testimonios materiales e inmateriales de nuestras tradiciones.
             </p>
-            <p className="text-muted-foreground leading-relaxed">
+            <p className="text-lg text-muted-foreground leading-relaxed">
               Nuestras colecciones abarcan desde herramientas agrícolas tradicionales hasta vestimentas típicas, pasando
               por utensilios domésticos y objetos ceremoniales que narran la historia de nuestro pueblo.
             </p>
@@ -32,7 +32,7 @@ export function About() {
               alt="Interior del museo"
               loading="lazy"
               decoding="async"
-              className="w-full h-80 object-cover rounded-lg shadow-lg"
+              className="aspect-[4/3] w-full rounded-lg object-cover"
             />
           </div>
         </div>
@@ -43,7 +43,7 @@ export function About() {
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <MapPin className="h-8 w-8 text-primary" />
               </div>
-              <h4 className="font-heading text-xl font-bold text-primary mb-2">Ubicación</h4>
+              <h4 className="font-heading text-xl font-semibold text-primary mb-2">Ubicación</h4>
               <p className="text-muted-foreground mb-3">Almodóvar del Río, Córdoba</p>
               <Button asChild>
                 <a href="#contacto">
@@ -59,7 +59,7 @@ export function About() {
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Clock className="h-8 w-8 text-primary" />
               </div>
-              <h4 className="font-heading text-xl font-bold text-primary mb-2">Misión</h4>
+              <h4 className="font-heading text-xl font-semibold text-primary mb-2">Misión</h4>
               <p className="text-muted-foreground">
                 Preservar, investigar y difundir el patrimonio etnológico de Almodóvar del Río para las generaciones
                 presentes y futuras.
@@ -72,7 +72,7 @@ export function About() {
               <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="h-8 w-8 text-primary" />
               </div>
-              <h4 className="font-heading text-xl font-bold text-primary mb-2">Comunidad</h4>
+              <h4 className="font-heading text-xl font-semibold text-primary mb-2">Comunidad</h4>
               <p className="text-muted-foreground">
                 Un espacio de encuentro donde la comunidad puede reconectarse con sus raíces y tradiciones ancestrales.
               </p>
