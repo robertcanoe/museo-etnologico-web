@@ -4,31 +4,42 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  /* Paleta «Madera y cal»: colores tomados de las fotos del museo.
+     Contrastes (WCAG): --foreground 14,74:1 y --muted-foreground 7,05:1 sobre --background;
+     --primary 6,31:1 como texto y 6,75:1 con texto blanco encima. */
+  --background: #faf7f2;
+  --foreground: #2a211c;
+  --card: #ffffff;
+  --card-foreground: #2a211c;
+  --popover: #ffffff;
+  --popover-foreground: #2a211c;
+  --primary: #8b4a2b;
+  --primary-foreground: #ffffff;
+  --secondary: #f1e9dd;
+  --secondary-foreground: #2a211c;
+  --muted: #f1e9dd;
+  --muted-foreground: #5f5248;
+  --accent: #f1e9dd;
+  --accent-foreground: #2a211c;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: #ded1bf;
+  --input: #ded1bf;
+  --ring: #8b4a2b;
+  /* Ocre: solo decorativo sobre fondos claros (2,40:1); como texto, solo sobre --inverse (6,15:1) */
+  --ochre: #c79a5b;
+  /* Estrellas de valoración: 3,64:1 sobre blanco y 3,41:1 sobre --background (mínimo 3:1) */
+  --star: #b7791f;
+  /* Superficie oscura (pie): --inverse-foreground 14,74:1 y --inverse-muted 9,77:1 sobre ella */
+  --inverse: #2a211c;
+  --inverse-foreground: #faf7f2;
+  --inverse-muted: #d6cabb;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --radius: 0.625rem;
+  --radius: 0.5rem;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -97,6 +108,11 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-ochre: var(--ochre);
+  --color-star: var(--star);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted: var(--inverse-muted);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);

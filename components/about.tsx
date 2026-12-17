@@ -3,7 +3,7 @@ import { MapPin, Clock, Users } from "lucide-react"
 
 export function About() {
   return (
-    <section id="sobre-nosotros" className="py-20 bg-secondary/30">
+    <section id="sobre-nosotros" className="py-20 bg-secondary">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-4">Sobre el Museo</h2>
