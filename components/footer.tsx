@@ -4,7 +4,7 @@ import { telefono } from "@/lib/site"
 export function Footer() {
   return (
     <footer className="bg-inverse text-inverse-foreground py-12 [--ring:var(--inverse-foreground)]">
-      <div className="container mx-auto px-4">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-8">
           {/* Museum Info */}
           <div className="md:col-span-2">

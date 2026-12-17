@@ -4,11 +4,11 @@ import { telefono } from "@/lib/site"
 
 export function Contact() {
   return (
-    <section id="contacto" className="py-20">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">Información de Contacto</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+    <section id="contacto" className="py-16 md:py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12 md:mb-16">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-balance text-primary mb-4">Información de Contacto</h2>
+          <p className="text-lg md:text-xl text-balance text-muted-foreground max-w-xl mx-auto">
             Planifica tu visita y descubre todo lo que tenemos preparado para ti
           </p>
         </div>

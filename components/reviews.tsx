@@ -53,11 +53,11 @@ const RatingStars = ({ rating, label }: { rating: number; label?: string }) => {
 
 export function Reviews() {
   return (
-    <section id="reseñas" className="py-20 bg-secondary">
-      <div className="container mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="font-heading text-3xl md:text-4xl font-bold text-primary mb-4">Lo que dicen nuestros visitantes</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+    <section id="reseñas" className="py-16 md:py-24 bg-secondary">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12 md:mb-16">
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-balance text-primary mb-4">Lo que dicen nuestros visitantes</h2>
+          <p className="text-lg md:text-xl text-balance text-muted-foreground max-w-xl mx-auto">
             Experiencias y opiniones de quienes han disfrutado de nuestro museo
           </p>
           <div className="flex items-center justify-center mt-4">
