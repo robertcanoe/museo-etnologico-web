@@ -2,6 +2,7 @@
   "name": "museo-etnologico-web",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@10.28.0",
   "scripts": {
     "build": "next build",
     "dev": "next dev",
@@ -32,5 +33,10 @@
     "tailwindcss": "^4.1.18",
     "tw-animate-css": "1.3.3",
     "typescript": "^5"
+  },
+  "pnpm": {
+    "overrides": {
+      "next>postcss": "8.5.35"
+    }
   }
 }
