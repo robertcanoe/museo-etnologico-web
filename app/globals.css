@@ -134,7 +134,13 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+  /* Foco de teclado: contorno de 3 px del color --ring separado 2 px del elemento.
+     Sobre fondos oscuros (portada, pie y visor de fotos) el contenedor cambia --ring. */
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
   }
   body {
     @apply bg-background text-foreground;

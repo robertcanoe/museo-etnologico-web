@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react"
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden [--ring:var(--background)]">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <img
