@@ -21,10 +21,10 @@ export function Header() {
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center" aria-hidden="true">
-              <span className="text-primary-foreground font-serif font-bold text-lg">M</span>
+              <span className="text-primary-foreground font-heading font-bold text-lg">M</span>
             </div>
             <div>
-              <p className="font-serif font-bold text-lg text-primary">Museo Etnológico</p>
+              <p className="font-heading font-bold text-lg text-primary">Museo Etnológico</p>
               <p className="text-xs text-muted-foreground">Almodóvar del Río</p>
             </div>
           </div>

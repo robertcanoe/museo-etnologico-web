@@ -4,17 +4,8 @@ import localFont from "next/font/local"
 import { siteUrl } from "@/lib/site"
 import "./globals.css"
 
-// Tipografías autoalojadas (subconjunto latino de Google Fonts, licencia OFL; ver app/fonts/README.md).
-// Se sirven desde el propio dominio y el build no depende de la red.
-const playfair = localFont({
-  src: "./fonts/playfair-display-latin-variable.woff2",
-  weight: "400 900",
-  style: "normal",
-  display: "swap",
-  variable: "--font-playfair",
-  adjustFontFallback: "Times New Roman",
-})
-
+// Tipografía autoalojada (subconjunto latino de Google Fonts, licencia OFL; ver app/fonts/README.md).
+// Se sirve desde el propio dominio y el build no depende de la red. Títulos y texto usan la misma familia.
 const sourceSans = localFont({
   src: "./fonts/source-sans-3-latin-variable.woff2",
   weight: "200 900",
@@ -80,7 +71,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${playfair.variable} ${sourceSans.variable}`}>
+    <html lang="es" className={sourceSans.variable}>
       <body className="font-sans antialiased">{children}</body>
     </html>
   )
