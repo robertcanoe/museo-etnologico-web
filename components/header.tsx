@@ -18,14 +18,17 @@ export function Header() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary" aria-hidden="true">
+        <div className="@container flex h-16 items-center justify-between gap-4">
+          {/* Con la letra del navegador muy grande no cabe todo en la fila: primero se oculta el cuadrado «M»
+              (decorativo; la fila completa necesita 15,7 rem) y, si aun así no cabe, el nombre se acorta con «…».
+              El botón del menú queda siempre a la vista. Con la letra normal no cambia nada desde 320 px */}
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary @max-3xs:hidden" aria-hidden="true">
               <span className="font-heading text-xl font-bold text-primary-foreground">M</span>
             </div>
-            <div className="leading-tight">
-              <p className="font-heading text-lg font-bold text-foreground">Museo Etnológico</p>
-              <p className="text-base text-muted-foreground">Almodóvar del Río</p>
+            <div className="min-w-0 leading-tight">
+              <p className="truncate font-heading text-lg font-bold text-foreground">Museo Etnológico</p>
+              <p className="truncate text-base text-muted-foreground">Almodóvar del Río</p>
             </div>
           </div>
 

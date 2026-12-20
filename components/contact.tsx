@@ -30,7 +30,8 @@ export function Contact() {
                   <br />
                   Córdoba, España
                 </p>
-                <Button asChild className="mt-4">
+                {/* Con la letra del navegador grande, el texto pasa a dos líneas en vez de salirse de la tarjeta */}
+                <Button asChild className="mt-4 h-auto min-h-11 whitespace-normal py-2.5 text-balance">
                   <a
                     href="https://www.google.com/maps/dir/?api=1&destination=37.8158512%2C-5.0078649"
                     target="_blank"

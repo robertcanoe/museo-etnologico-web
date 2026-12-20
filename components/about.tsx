@@ -45,7 +45,8 @@ export function About() {
               </div>
               <h4 className="font-heading text-xl font-semibold text-primary mb-2">Ubicación</h4>
               <p className="text-muted-foreground mb-3">Almodóvar del Río, Córdoba</p>
-              <Button asChild>
+              {/* Con la letra del navegador grande, el texto pasa a dos líneas en vez de ensanchar las tarjetas */}
+              <Button asChild className="h-auto min-h-11 whitespace-normal py-2.5 text-balance">
                 <a href="#contacto">
                   <MapPin />
                   Ver en el mapa

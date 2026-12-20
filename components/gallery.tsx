@@ -84,9 +84,11 @@ export function Gallery() {
 										decoding="async"
 										className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-[1.03]"
 									/>
-									{/* Banda oscura opaca al 85 %: el título se lee sobre cualquier foto (9,8:1 en el peor caso) */}
+									{/* Banda oscura opaca al 85 %: el título se lee sobre cualquier foto (9,8:1 en el peor caso).
+										    Como mucho tres líneas: con la letra del navegador muy grande acaba en «…» en vez de cortarse
+										    por arriba (el título entero sigue en el visor y en el nombre del botón) */}
 									<span className="absolute inset-x-0 bottom-0 bg-inverse/85 px-4 py-3">
-										<span className={cn("block text-base font-semibold text-white", index === 0 && "sm:text-lg")}>
+										<span className={cn("block text-base font-semibold text-white line-clamp-3", index === 0 && "sm:text-lg")}>
 											{image.title}
 										</span>
 									</span>

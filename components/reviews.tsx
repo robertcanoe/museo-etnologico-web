@@ -61,7 +61,8 @@ export function Reviews() {
             Experiencias y opiniones de quienes han disfrutado de nuestro museo
           </p>
           <div className="flex items-center justify-center mt-4">
-            <Badge className="bg-inverse text-inverse-foreground rounded-lg px-3 py-1 text-base flex items-center gap-2">
+            {/* flex-wrap: con la letra del navegador muy grande, «en Google» baja a otra línea en vez de salirse */}
+            <Badge className="bg-inverse text-inverse-foreground rounded-lg px-3 py-1 text-base flex flex-wrap items-center gap-2">
               <span className="font-bold text-lg">4.8</span>
               <RatingStars rating={5} />
               <span className="ml-1">en Google</span>
@@ -92,7 +93,8 @@ export function Reviews() {
                 <CardContent>
                   <div className="relative">
                     <Quote className="absolute left-0 top-0 h-6 w-6 text-primary/20 rotate-180" />
-                    <p className="text-muted-foreground pl-8">{review.text}</p>
+                    {/* break-words: una palabra más ancha que la tarjeta se parte en vez de quedar cortada */}
+                    <p className="text-muted-foreground pl-8 break-words">{review.text}</p>
                   </div>
                 </CardContent>
                 <CardFooter className="mt-auto pt-0">
@@ -102,7 +104,9 @@ export function Reviews() {
             ))}
           </div>
           <div className="mt-12 text-center">
-            <Button asChild size="lg">
+            {/* Si el texto no cabe en una línea (móvil estrecho o letra del navegador grande), pasa a dos en vez de
+                salirse de la pantalla. Con una línea mide lo mismo que antes: 48 px de alto */}
+            <Button asChild size="lg" className="h-auto min-h-12 whitespace-normal py-2.5 text-balance">
               <a
                 href="https://www.google.com/maps/place/Museo+Etnol%C3%B3gico+de+Almod%C3%B3var+del+R%C3%ADo/@37.8158512,-5.0078649,17z/data=!4m8!3m7!1s0xd6d2ba4d429df33:0x72146820629fafae!8m2!3d37.8158512!4d-5.0078649!9m1!1b1!16s%2Fg%2F11g9cmvv09?entry=ttu"
                 target="_blank"
