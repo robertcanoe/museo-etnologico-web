@@ -256,8 +256,8 @@ Prioridades:
 | M11 | P1 | Seguridad | `pnpm audit`: 44 avisos (1 crítico, 34 altos, 9 moderados), 17 en producción. Origen: `tar` 7.4.3 (vía `@tailwindcss/oxide`), `postcss` 8.5.6 y 8.4.31, `nanoid` 3.3.11, `source-map-js` 1.2.1, `browserslist` (vía `autoprefixer`), `lodash` (vía `recharts`), `zod` 3.25.67… | PR-02 (quedan 4, §8.3) |
 | M12 | P1 | Dependencias | 41 paquetes sin uso (§2.1): más superficie de ataque, más avisos y builds más lentos | PR-02 |
 | M13 | P2 | Seguridad | Sin cabeceras de seguridad propias (solo HSTS, que pone Vercel). `next start` envía `X-Powered-By: Next.js` | PR-09 |
-| M14 | P3 | Seguridad | Alertas de Dependabot desactivadas (la API responde 403 «disabled») | Propietario |
-| M15 | Info | Dependencias | `next` 15.5.31 se publicó el 15-12-2026. Lo propondrá Dependabot; este plan no lo toca | Dependabot |
+| M14 | P3 | Seguridad | Alertas de Dependabot desactivadas (la API responde 403 «disabled») | Superado (21-12-2026): alertas y actualizaciones de seguridad activadas |
+| M15 | Info | Dependencias | `next` 15.5.31 se publicó el 15-12-2026. Lo propondrá Dependabot; este plan no lo toca | Hecho (21-12-2026): subido a 15.5.31, que es una versión de seguridad |
 | M16 | P1 | Accesibilidad | Galería: las fotos son `div` con `onClick`, así que no se alcanzan con el teclado. El visor es un `div` fijo: sin `role="dialog"`, sin foco y con el botón de cerrar sin nombre. No se cierra con Escape ni pulsando fuera, y el fondo sigue desplazándose | PR-05 |
 | M17 | P1 | Accesibilidad | El botón del menú móvil no tiene nombre ni estado: axe crítico «button-name» y sin `aria-expanded` | PR-04 |
 | M18 | P2 | Accesibilidad y SEO | Dos `h1`: el nombre del museo en la cabecera y el título de la portada | PR-04 |
@@ -282,7 +282,7 @@ Prioridades:
 | M37 | P3 | Contenido | Datos que debe confirmar el propietario (§11.3) | Propietario |
 | M38 | P2 | Documentación | README con afirmaciones falsas y sin instrucciones (§3) | PR-10 |
 | M39 | Resuelto | Dominio | Hasta el 16-12-2026 el dominio principal era `www` y el dominio sin www redirigía con 307. El propietario lo cambió: ahora el principal es `museoetnologico.es` y `www` redirige con 308 (comprobado). El plan usa esa URL | — |
-| M40 | Info | Seguridad | Quedarán 4 avisos (2 altos, 2 moderados) de `postcss` 8.4.31, que `next` 15.5.x fija internamente. Solo se usa al compilar nuestro propio CSS. Desaparecen al pasar a Next 16, que usa la 8.5.x | Riesgo aceptado (§8.3) |
+| M40 | Info | Seguridad | Quedarán 4 avisos (2 altos, 2 moderados) de `postcss` 8.4.31, que `next` 15.5.x fija internamente. Solo se usa al compilar nuestro propio CSS. Desaparecen al pasar a Next 16, que usa la 8.5.x | Resuelto (21-12-2026): `next>postcss` forzado a 8.5.35 (§8.3) |
 
 ## 5. Mejoras propuestas y prioridades
 
@@ -2096,6 +2096,8 @@ Decisiones cerradas:
 
 ### 8.3 Riesgo residual aceptado (M40)
 
+**Actualización (21-12-2026):** este riesgo ya no se acepta. `package.json` fuerza `next>postcss` a 8.5.35, con el CSS y el JS generados idénticos, y `pnpm audit` queda sin avisos. La sobrescritura se quita al pasar a Next 16. Lo que sigue es el análisis original.
+
 Tras PR-02, `pnpm audit` da 4 avisos, todos de `postcss` 8.4.31, la versión que `next` 15.5.x fija internamente:
 
 | Aviso | Gravedad | Afecta a | Corregido en |
@@ -2206,7 +2208,7 @@ Se pueden vetar antes de decir «aplica los cambios». Cada uno está en un PR d
 | P2 | Comprobar que `museoetnologico.es` y `www.museoetnologico.es` aparecen como «Valid Configuration». La redirección de `www` al dominio sin www ya está en 308 (comprobado el 16-12-2026) | Vercel → proyecto → Settings → Domains |
 | P3 | Abrir el log del despliegue fallido de `84e5f58` (16-12-2026, 01:13 UTC) para confirmar si fue el fallo de fuentes (M02) | Vercel → Deployments |
 | P3 | Decidir si se quiere el alias `museo-etnologico-web.vercel.app` (hoy da 404) o se deja así (M03) | Vercel → Settings → Domains |
-| P3 | Activar las alertas de Dependabot (M14). Si además se activan las actualizaciones de seguridad, quitar el bloque `allow` de `dependabot.yml`, como dice su comentario | GitHub → Settings → Code security |
+| — | **Hecho (21-12-2026):** alertas y actualizaciones de seguridad activadas, y `dependabot.yml` sin el bloque `allow` | GitHub → Settings → Code security |
 | P3 | Borrar las ramas remotas ya fusionadas `dependabot-next-react` y `dependabot/npm_and_yarn/next-react-d8cbff1511` | GitHub → Branches |
 | — | Después de fusionar: comprobar en producción el mapa, la galería, el menú móvil, `robots.txt`, `sitemap.xml`, la 404 y las cabeceras. Opcional: revisar la vista previa al compartir el enlace en WhatsApp o Facebook | Navegador |
 
