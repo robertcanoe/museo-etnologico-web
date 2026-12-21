@@ -66,8 +66,9 @@ máximo de unos 1600 px.
 
 ## Mantenimiento
 
-- Dependabot propone cada semana las actualizaciones de Next.js, React y eslint-config-next, sin saltos de
-  versión mayor (`.github/dependabot.yml`).
+- Dependabot propone cada semana, sin saltos de versión mayor, un PR con Next.js, React y eslint-config-next
+  y otro con el resto de paquetes (`.github/dependabot.yml`). Sus alertas y actualizaciones de seguridad
+  están activadas en GitHub.
 - El estado técnico y el plan de mejoras están en [`AUDIT_AND_IMPROVEMENT_PLAN.md`](AUDIT_AND_IMPROVEMENT_PLAN.md).
 
 ---
