@@ -51,3 +51,5 @@ Se abre en <http://localhost:3000>. ¿Solo quieres cambiar un horario, un precio
 | [Historial de versiones](CHANGELOG.md) | [Informes](docs/README.md#informes) |
 
 Hecha por [Roberto Cano Estévez](https://robertcanoe.dev). Las fotos y los textos son del Museo Etnológico de Almodóvar del Río; la tipografía, Source Sans 3, tiene licencia [SIL Open Font License](app/fonts/README.md).
+
+**Sin licencia:** todos los derechos reservados. El código se puede leer, pero no reutilizar.
