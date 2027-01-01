@@ -1,5 +1,6 @@
 import { Facebook, Instagram } from "lucide-react"
 import { telefono } from "@/lib/site"
+import { CurrentYear } from "@/components/current-year"
 
 export function Footer() {
   return (
@@ -87,7 +88,7 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/15 mt-10 pt-8 text-center text-base text-inverse-muted">
-          <p>&copy; {new Date().getFullYear()} Museo Etnológico de Almodóvar del Río. Todos los derechos reservados.</p>
+          <p>&copy; <CurrentYear /> Museo Etnológico de Almodóvar del Río. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>
